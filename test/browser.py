@@ -324,6 +324,37 @@ def invitation(engines, tmp, result):
             )
 
 
+def still_touch(engines, result):
+    for name, browser in engines.items():
+        errors, net = [], []
+        p = openpage(
+            browser,
+            (APP / "index.html").as_uri() + "#en=" + FIRST,
+            errors,
+            net,
+            390,
+            812,
+        )
+        p.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+        hit(p, 5, 2, "tap")
+        assert read(p, "leadB") == "·····D··", read(p, "leadB")
+        hit(p, 5, 2, "tap")
+        assert read(p, "leadB") == "·" * 8
+
+        # A change in page height can move the board under a still finger.
+        # Force that shift even when local fonts happen to keep both hints on one line.
+        r = p.locator("#board").bounding_box()
+        p.mouse.move(r["x"] + 5.5 * r["width"] / 8, r["y"] + 3.5 * r["height"] / 5)
+        p.mouse.down()
+        assert read(p, "leadB") == "·····D··"
+        p.locator("#board").evaluate("el => el.style.transform = 'translateY(20%)'")
+        p.mouse.up()
+        assert read(p, "leadB") == "·····D··", read(p, "leadB")
+        assert not errors and not net, (errors, net)
+        p.close()
+        result.append({"engine": name, "still_tap": "D", "board_shift": "1 row"})
+
+
 def more(engines, tmp, result):
     for handle, browser in engines.items():
         errors, net = [], []
@@ -501,7 +532,9 @@ def recovery(engines, result):
 if __name__ == "__main__":
     args = argparse.ArgumentParser()
     args.add_argument(
-        "--case", choices=["relay", "more", "invitation", "sound", "all"], default="all"
+        "--case",
+        choices=["relay", "more", "invitation", "sound", "touch", "all"],
+        default="all",
     )
     args.add_argument("--report", type=Path)
     args.add_argument("--browsers", nargs="+", default=["chrome", "firefox", "webkit"])
@@ -514,6 +547,8 @@ if __name__ == "__main__":
                 invitation(engines, Path(tmp), rows)
             if a.case in ("all", "relay"):
                 relay(engines, Path(tmp), rows)
+            if a.case in ("all", "touch"):
+                still_touch(engines, rows)
             if a.case in ("all", "more"):
                 more(engines, Path(tmp), rows)
             if a.case in ("all", "sound"):

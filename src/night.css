@@ -580,6 +580,9 @@ dialog #guide p:last-child,
   .panel {
     padding-top: 15px;
   }
+  #hint:lang(en) {
+    min-height: 2lh;
+  }
   .controls button {
     height: 50px;
     font-size: 1rem;

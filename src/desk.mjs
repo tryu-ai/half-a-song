@@ -535,8 +535,7 @@ function boot() {
     return { i, n, original: line, last: next };
   }
 
-  function cell(e) {
-    const r = board.getBoundingClientRect();
+  function cell(e, r = board.getBoundingClientRect()) {
     const col = Math.floor((PART * (e.clientX - r.left)) / r.width);
     const n = 5 - Math.floor((5 * (e.clientY - r.top)) / r.height);
     if (col < 0 || col >= PART || n < 1 || n > 5) return null;
@@ -544,7 +543,9 @@ function boot() {
   }
   function drag(e) {
     if (!gesture || gesture.pointer !== e.pointerId) return;
-    const p = cell(e);
+    // A shorter hint can scroll the page under the finger. Keep the grid
+    // from pointerdown until release so only pointer movement draws notes.
+    const p = cell(e, gesture.bounds);
     if (!p || (p.i === gesture.i && p.n === gesture.n)) return;
     const line = scale() ? state.b : state.a;
     // Starting a line on a lit window should keep it lit. A tap alone erases.
@@ -602,15 +603,16 @@ function boot() {
     board.addEventListener("pointerdown", (e) => {
       if (gesture || !e.isPrimary || e.button !== 0 || state.role === "listen")
         return;
-      const p = cell(e);
+      const bounds = board.getBoundingClientRect();
+      const p = cell(e, bounds);
       if (!p) return;
       e.preventDefault();
       board.setPointerCapture(e.pointerId);
-      gesture = { ...begin(p.i, p.n), pointer: e.pointerId };
+      gesture = { ...begin(p.i, p.n), pointer: e.pointerId, bounds };
     });
     board.addEventListener("pointermove", (e) => {
       if (e.pointerType === "mouse" && state.role !== "listen") {
-        over = cell(e);
+        over = cell(e, gesture?.bounds);
         if (fixed) refresh();
       }
       drag(e);
