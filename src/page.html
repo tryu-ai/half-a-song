@@ -1,0 +1,160 @@
+<main>
+  <header>
+    <div class="stamp" aria-hidden="true">
+      <svg width="38" height="29" viewBox="0 0 38 29" fill="currentColor">
+        <path d="M0 27H17V0L0 7Z" />
+        <path d="M21 27H38V7L21 0Z" fill="#9ce5dc" />
+        <path d="M8 3V28M29 3V28M0 15H38" stroke="#171932" stroke-width="2.6" />
+      </svg>
+      <span>TWILIGHT<br />DUETS</span>
+    </div>
+    <div class="modes">
+      <button id="inbox" class="plain">
+        <svg aria-hidden="true"><use href="#letter" /></svg><span></span>
+      </button>
+      <button id="language"></button>
+    </div>
+  </header>
+  <div class="home">
+    <div class="scene">
+      <canvas id="town" width="1000" height="1000" aria-hidden="true"></canvas>
+      <div id="board" role="group" aria-describedby="explain"></div>
+    </div>
+    <section class="panel">
+      <h1 id="title"></h1>
+      <div id="lines">
+        <p id="lead" aria-live="polite"></p>
+        <p id="hint"></p>
+      </div>
+      <div id="legend">
+        <button class="voice gold" id="leadA">
+          <span class="mark"></span><span class="who"></span
+          ><span class="dots"></span>
+        </button>
+        <button class="voice jade" id="leadB">
+          <span class="mark"></span><span class="who"></span
+          ><span class="dots"></span>
+        </button>
+      </div>
+      <div class="controls">
+        <button id="play">
+          <svg aria-hidden="true"><use href="#listen" /></svg><span></span>
+        </button>
+        <button id="send" class="accent">
+          <span></span><svg aria-hidden="true"><use href="#arrow" /></svg>
+        </button>
+      </div>
+      <div class="small">
+        <button id="undo">
+          <svg aria-hidden="true"><use href="#return" /></svg><span></span>
+        </button>
+        <button id="again">
+          <svg aria-hidden="true"><use href="#plus" /></svg><span></span>
+        </button>
+        <button id="keep">
+          <svg aria-hidden="true"><use href="#save" /></svg><span></span>
+        </button>
+        <button id="help">
+          <svg aria-hidden="true"><use href="#question" /></svg><span></span>
+        </button>
+      </div>
+      <div id="call" hidden><button id="pass"></button></div>
+      <p id="sound" role="status"></p>
+    </section>
+  </div>
+  <footer><span id="foot"></span><button id="quiet"></button></footer>
+</main>
+<p id="explain" class="sr"></p>
+<div id="meter" class="sr" role="status" aria-live="polite"></div>
+
+<dialog id="letterbox" aria-labelledby="boxName">
+  <div class="inner">
+    <button id="close">
+      <svg aria-hidden="true"><use href="#cross" /></svg>
+    </button>
+    <p class="eyebrow" id="corner"></p>
+    <h2 id="boxName"></h2>
+    <p id="description"></p>
+    <form id="openForm" hidden>
+      <label id="readLabel" for="read"></label>
+      <textarea
+        rows="4"
+        id="read"
+        inputmode="text"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="768"
+      ></textarea>
+      <button id="openSong" type="submit" class="accent"></button>
+    </form>
+    <div id="parcel" hidden>
+      <label id="codeLabel" for="code"></label>
+      <textarea id="code" readonly spellcheck="false" rows="1"></textarea>
+      <button id="copy" class="accent"></button>
+      <button id="sendFile"></button>
+      <button id="pass2"></button>
+      <p id="smallprint"></p>
+    </div>
+    <div id="choices" hidden>
+      <button id="photo"><span></span> <i>PNG</i></button>
+      <button id="audio"><span></span> <i>WAV</i></button>
+      <button id="file"><span></span> <i>HTML</i></button>
+      <button id="punch"><span></span> <i>SVG</i></button>
+      <button id="keys"><span></span> <i>MIDI</i></button>
+      <p id="adapt"></p>
+    </div>
+    <div id="guide" hidden>
+      <p></p>
+      <p></p>
+      <p></p>
+      <p></p>
+      <p></p>
+      <a hidden id="printLink" target="_blank" rel="noopener noreferrer"></a>
+      <a hidden id="sourceLink" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+</dialog>
+
+<svg aria-hidden="true" width="0" height="0" style="position: absolute">
+  <defs>
+    <symbol id="letter" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="m3 6 9 7 9-7" />
+    </symbol>
+    <symbol id="listen" viewBox="0 0 24 24">
+      <path
+        fill="currentColor"
+        stroke-width="1"
+        d="m5.9 4.7 13.5 7.1-13.5 7.7Z"
+      />
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24">
+      <rect
+        x="5.5"
+        y="5.5"
+        width="13"
+        height="13"
+        fill="currentColor"
+        rx="1.5"
+      />
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7" />
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></symbol>
+    <symbol id="return" viewBox="0 0 24 24">
+      <path d="M3 9h12a5 5 0 0 1 0 10H9M9 3l-6 6 6 6" />
+    </symbol>
+    <symbol id="save" viewBox="0 0 24 24">
+      <path d="M12 3v11m-5-5 5 5 5-5M4 14v6h16v-6" />
+    </symbol>
+    <symbol id="cross" viewBox="0 0 24 24">
+      <path d="m5 5 14 14M19 5 5 19" />
+    </symbol>
+    <symbol id="question" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.3" />
+      <path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3v.1" />
+    </symbol>
+  </defs>
+</svg>

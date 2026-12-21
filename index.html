@@ -1,0 +1,2540 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#161831"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>留半首给你 · Half a Song for You</title><link rel="icon" href="data:,"></head><body><noscript>请启用 JavaScript。 Please enable JavaScript.</noscript><script>(function lightWindow(seedCode,firstLanguage){
+"use strict";
+const PREFIX="<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"referrer\" content=\"no-referrer\"><meta name=\"theme-color\" content=\"#161831\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'\"><title>留半首给你 · Half a Song for You</title><link rel=\"icon\" href=\"data:,\"></head><body><noscript>请启用 JavaScript。 Please enable JavaScript.</noscript><script>";
+const STYLE="* {\n  box-sizing: border-box;\n}\n[hidden] {\n  display: none !important;\n}\n:root {\n  --page: #101228;\n  --mist: #c5c5e0;\n  --sand: #fff1d7;\n  --ink: #191b37;\n  --gold: #ffcf89;\n  --blue: #97eee2;\n  --tone: var(--gold);\n  --hair: #ffffff21;\n  font:\n    16px/1.55 system-ui,\n    -apple-system,\n    BlinkMacSystemFont,\n    \"PingFang SC\",\n    \"Microsoft Yahei\",\n    sans-serif;\n  background: var(--page);\n  color: var(--sand);\n  color-scheme: dark;\n}\nbody {\n  min-height: 100vh;\n  min-height: 100svh;\n  margin: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: radial-gradient(\n    ellipse at 22% 40%,\n    #37234d 0%,\n    #211c3a 32%,\n    #101228 72%\n  );\n}\nbody.reply {\n  --tone: var(--blue);\n}\nbutton,\ntextarea {\n  font: inherit;\n  color: inherit;\n}\nbutton {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 0.52em;\n  cursor: pointer;\n  min-height: 44px;\n  background: none;\n  border: none;\n  border-radius: 10px;\n  line-height: 1.25;\n  padding: 6px 0.68em;\n  touch-action: manipulation;\n  transition:\n    background-color 0.16s ease,\n    opacity 0.2s ease,\n    transform 0.14s ease;\n  -webkit-tap-highlight-color: transparent;\n}\nbutton:disabled {\n  cursor: default;\n  opacity: 0.49;\n}\nbutton svg {\n  pointer-events: none;\n  flex: none;\n  stroke-width: 1.7;\n  width: 1.22em;\n  height: 1.22em;\n  stroke: currentColor;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  fill: none;\n}\nbutton:focus-visible,\ntextarea:focus-visible {\n  outline: 3px solid var(--tone);\n  outline-offset: 2px;\n}\nbutton:enabled:active {\n  transform: translateY(1px);\n}\nmain {\n  width: min(92%, 1224px);\n  padding: 10px 0 6px;\n  max-width: calc(100vh + 330px);\n}\nheader,\nfooter,\n.stamp,\n.modes,\n.controls,\n.small,\n.voice,\n.dots {\n  display: flex;\n  align-items: center;\n}\nheader,\nfooter,\n.small {\n  justify-content: space-between;\n}\nheader {\n  padding: 0 0 16px;\n}\n.stamp {\n  gap: 11px;\n  color: var(--gold);\n}\n.stamp span {\n  color: var(--sand);\n  letter-spacing: 0.23em;\n  font-size: 10px;\n  line-height: 1.37;\n  font-weight: 700;\n}\n.modes {\n  gap: 14px;\n}\n.modes button {\n  font-size: 14px;\n}\n#language {\n  color: #e1ddf2;\n  min-width: 44px;\n  border: 1px solid var(--hair);\n  border-radius: 50%;\n  padding: 4px;\n}\n.home {\n  display: grid;\n  align-items: center;\n  grid-template-columns: minmax(430px, 1.5fr) minmax(353px, 1fr);\n  gap: clamp(30px, 6vw, 87px);\n}\n.scene {\n  position: relative;\n  isolation: isolate;\n  aspect-ratio: 1;\n  overflow: hidden;\n  border-radius: 21px;\n  box-shadow:\n    0 35px 110px -51px #ff7d9955,\n    0 4px 28px #04051e55;\n}\n.scene::after {\n  position: absolute;\n  border-radius: inherit;\n  content: \"\";\n  inset: 0;\n  box-shadow: inset 0 0 0 1px #ffe6c928;\n  pointer-events: none;\n}\ncanvas {\n  display: block;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n#board {\n  position: absolute;\n  display: grid;\n  grid-template-columns: repeat(8, 1fr);\n  grid-template-rows: repeat(5, 1fr);\n  user-select: none;\n  -webkit-user-select: none;\n  touch-action: none;\n}\n#board button {\n  min-width: 0;\n  min-height: 0;\n  touch-action: none;\n  border-radius: 6px;\n  padding: 0;\n  transition: none;\n  transform: none;\n}\n#board button:focus-visible {\n  outline-offset: -3px;\n}\n.panel {\n  padding: 0 1%;\n  min-width: 0;\n}\nh1,\nh2,\np {\n  margin: 0;\n}\nh1,\nh2 {\n  font-family:\n    \"Iowan Old Style\", \"Baskerville\", \"Songti SC\", \"STSong\", \"Noto Serif SC\",\n    Georgia, serif;\n  line-height: 1.16;\n  font-weight: 700;\n}\nh1 {\n  font-size: clamp(2.32rem, 4.14vw, 3.42rem);\n  letter-spacing: 0.068em;\n  margin: 0 0 22px;\n}\n:lang(en) h1 {\n  letter-spacing: -0.041em;\n  font-size: clamp(2.28rem, 3.87vw, 3.32rem);\n  font-weight: 500;\n}\n#lines {\n  min-height: 99px;\n}\n#lead {\n  font-size: clamp(1.06rem, 1.5vw, 1.26rem);\n  color: var(--tone);\n  font-weight: 540;\n  line-height: 1.45;\n  text-wrap: pretty;\n}\n#hint {\n  color: var(--mist);\n  font-size: 0.97rem;\n  line-height: 1.65;\n  margin-top: 8px;\n  text-wrap: pretty;\n}\n#legend {\n  margin: 22px 0;\n  border-top: 1px solid var(--hair);\n  border-bottom: 1px solid var(--hair);\n  padding: 9px 0;\n}\n.voice {\n  --v: var(--gold);\n  width: 100%;\n  padding: 0 6px;\n  font-size: 0.89rem;\n  justify-content: flex-start;\n  color: var(--v);\n  min-height: 44px;\n}\n.voice.jade {\n  --v: var(--blue);\n}\n.voice[disabled] {\n  opacity: 1;\n}\n.voice.empty {\n  color: #aaaac4;\n}\n.voice.empty .mark {\n  background: transparent;\n  border: 1.5px solid var(--v);\n}\n.voice .mark {\n  height: 10px;\n  width: 10px;\n  border-radius: 50%;\n  background: var(--v);\n  margin-inline: 1px 0.4em;\n}\n.voice.jade .mark {\n  border-radius: 1px;\n  transform: rotate(45deg);\n}\n.who {\n  text-align: left;\n  min-width: 4.4em;\n}\n:lang(en) .who {\n  min-width: 5em;\n}\n.voice:not(.empty) .who::after {\n  content: \"\";\n  display: inline-block;\n  width: 0;\n  height: 0;\n  margin-left: 0.55em;\n  border: 4px solid transparent;\n  border-left: 6px solid currentColor;\n  vertical-align: 0.08em;\n}\n.dots {\n  flex: 1;\n  justify-content: space-around;\n  gap: 2px;\n}\n.dots span {\n  font:\n    600 0.87rem/2.15 ui-monospace,\n    \"SFMono-Regular\",\n    monospace;\n  min-width: 1.3em;\n  flex: 1;\n  border-radius: 4px;\n}\n.dots .rest {\n  color: #a5a2c9;\n}\n.dots .playing {\n  background: var(--v);\n  color: #141827;\n}\n.controls {\n  gap: 12px;\n}\n.controls button {\n  height: 56px;\n  border-radius: 40px;\n  font-size: 1.06rem;\n  font-weight: 620;\n  white-space: nowrap;\n  flex: 1;\n  color: var(--sand);\n  padding: 0 6px;\n}\n#play {\n  border: 1px solid #e7daeb73;\n}\n.accent,\n.controls .accent {\n  background: var(--tone);\n  color: #181739;\n  font-weight: 650;\n}\n.controls .accent:disabled {\n  opacity: 0.53;\n}\n.small {\n  color: var(--mist);\n  margin: 12px -8px 0;\n}\n.small button {\n  font-size: 0.89rem;\n  padding: 0 8px;\n  gap: 6px;\n}\n#call {\n  text-align: center;\n  padding-top: 10px;\n}\n#pass {\n  color: var(--tone);\n  margin: auto;\n  font-size: 0.97rem;\n  text-decoration: underline;\n  text-decoration-color: color-mix(in srgb, var(--tone) 42%, transparent);\n  text-underline-offset: 0.32em;\n}\nfooter {\n  padding: 11px 0 0;\n  color: #b7b5cf;\n  font-size: 13px;\n}\nfooter button {\n  font-size: inherit;\n  flex: none;\n  padding-inline: 7px;\n  margin-right: -7px;\n}\n#sound:not(:empty) {\n  font-size: 0.91rem;\n  margin-top: 11px;\n  color: #ffca92;\n}\n.sr {\n  position: absolute;\n  left: -10000px;\n  top: auto;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n}\ndialog {\n  padding: 0;\n  width: min(480px, 94vw);\n  color: var(--sand);\n  border-radius: 22px;\n  background: #222341;\n  border: 1px solid #f3dfe836;\n  box-shadow: 0 20px 90px #070821aa;\n}\ndialog::backdrop {\n  background: #06061cb8;\n  backdrop-filter: blur(6px);\n}\n.inner {\n  padding: 27px clamp(17px, 4vw, 32px) 26px;\n}\n#close {\n  position: absolute;\n  right: 13px;\n  top: 12px;\n  padding: 0;\n  width: 44px;\n  font-size: 20px;\n  color: #d7d3ee;\n}\n.eyebrow {\n  font: 650 0.73rem/1.5 system-ui;\n  letter-spacing: 0.16em;\n  color: var(--tone);\n  margin: 0 45px 14px 0;\n}\nh2 {\n  font-size: 1.82rem;\n  text-wrap: balance;\n}\ndialog p:not(.eyebrow) {\n  font-size: 0.94rem;\n  color: #d6d5e7;\n  margin: 13px 0;\n  line-height: 1.64;\n}\n#printLink,\n#sourceLink {\n  display: inline-block;\n  font-size: 0.92rem;\n  padding: 11px 0;\n  margin-inline-end: 1em;\n  color: var(--tone);\n  text-underline-offset: 4px;\n}\ndialog label {\n  font-size: 0.85rem;\n  color: var(--mist);\n  display: block;\n  margin: 20px 0 6px;\n}\ndialog textarea {\n  display: block;\n  resize: vertical;\n  font-size: 16px;\n  line-height: 1.45;\n  overflow-wrap: anywhere;\n  width: 100%;\n  min-width: 0;\n  padding: 10px;\n  border-radius: 7px;\n  border: 1px solid var(--hair);\n  background: #161834;\n  font-family: ui-monospace, monospace;\n}\n#code[rows=\"1\"] {\n  font-family: ui-monospace, monospace;\n  font-size: clamp(0.8rem, 3.18vw, 1rem);\n}\n#code:not([rows=\"1\"]) {\n  font: inherit;\n  line-height: 1.48;\n  overflow-y: auto;\n  max-height: min(38dvh, 17em);\n}\n#sendFile,\n#pass2,\n#choices button {\n  border: 1px solid var(--hair);\n}\ndialog .accent,\n#sendFile,\n#pass2,\n#choices button {\n  width: 100%;\n  margin: 14px 0 0;\n  min-height: 48px;\n}\n#pass2 {\n  margin-top: 9px;\n}\n#choices button {\n  color: var(--sand);\n  justify-content: space-between;\n  margin-top: 10px;\n  text-align: left;\n  padding: 10px 15px;\n}\n#choices i {\n  font:\n    600 0.82rem/1.5 ui-monospace,\n    monospace;\n  color: var(--tone);\n  letter-spacing: 0.08em;\n}\n#status:not(:empty) {\n  color: var(--tone);\n  margin: 14px 0 0;\n}\ndialog #status:empty,\ndialog #guide p:last-child,\n#adapt,\n#smallprint {\n  margin-bottom: 0;\n}\n#status:empty {\n  display: none;\n}\n@media (hover: hover) {\n  button:not(.accent):not(:disabled):hover {\n    background: #ffffff0e;\n  }\n  button.accent:enabled:hover {\n    filter: brightness(1.085);\n  }\n  #board button:enabled:hover {\n    background: #ffebbb12;\n  }\n}\n@media (max-width: 944px) {\n  body {\n    align-items: flex-start;\n  }\n  main {\n    max-width: 594px;\n    width: 100%;\n    padding-top: 0;\n  }\n  .home {\n    display: flex;\n    flex-direction: column;\n    gap: 0;\n  }\n  header {\n    width: 100%;\n    padding: 10px 5% 8px;\n  }\n  .scene {\n    width: 100%;\n    border-radius: 14px;\n  }\n  .panel {\n    width: 100%;\n    padding: 21px 5% 0;\n  }\n  h1,\n  :lang(en) h1 {\n    margin-bottom: 12px;\n    font-size: clamp(1.88rem, 7.85vw, 2.35rem);\n  }\n  #lines {\n    min-height: 0;\n  }\n  #hint {\n    margin-top: 4px;\n    font-size: 15px;\n  }\n  #lead {\n    font-size: 17px;\n  }\n  #legend {\n    margin: 15px 0 17px;\n    padding: 3px 0;\n  }\n  .small {\n    margin-top: 7px;\n  }\n  footer {\n    padding: 9px 5% 7px;\n  }\n}\n@media (max-width: 540px) {\n  main {\n    padding-bottom: env(safe-area-inset-bottom);\n  }\n  header {\n    padding: 5px 5%;\n  }\n  .scene {\n    border-radius: 0;\n  }\n  .scene::after {\n    box-shadow: none;\n  }\n  .panel {\n    padding-top: 15px;\n  }\n  .controls button {\n    height: 50px;\n    font-size: 1rem;\n  }\n  .modes {\n    gap: 6px;\n  }\n  #legend {\n    margin: 12px 0;\n  }\n  .voice {\n    min-height: 37px;\n    padding-inline: 0;\n  }\n  .small button {\n    padding: 0 7px;\n  }\n  #call {\n    padding-top: 4px;\n  }\n}\n@media (max-width: 366px) {\n  .small button {\n    font-size: 0.8rem;\n    padding-inline: 6px;\n  }\n  .voice {\n    gap: 4px;\n    font-size: 13px;\n  }\n  .dots span {\n    font-size: 12px;\n  }\n  .controls button {\n    font-size: 0.91rem;\n    gap: 4px;\n  }\n  .stamp span {\n    font-size: 8px;\n  }\n  .modes button {\n    font-size: 13px;\n  }\n  #pass {\n    font-size: 0.9rem;\n  }\n  #lead {\n    font-size: 1rem;\n  }\n  #hint {\n    font-size: 14px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  * {\n    transition: none !important;\n  }\n}";
+const MARKUP="<main>\n  <header>\n    <div class=\"stamp\" aria-hidden=\"true\">\n      <svg width=\"38\" height=\"29\" viewBox=\"0 0 38 29\" fill=\"currentColor\">\n        <path d=\"M0 27H17V0L0 7Z\" />\n        <path d=\"M21 27H38V7L21 0Z\" fill=\"#9ce5dc\" />\n        <path d=\"M8 3V28M29 3V28M0 15H38\" stroke=\"#171932\" stroke-width=\"2.6\" />\n      </svg>\n      <span>TWILIGHT<br />DUETS</span>\n    </div>\n    <div class=\"modes\">\n      <button id=\"inbox\" class=\"plain\">\n        <svg aria-hidden=\"true\"><use href=\"#letter\" /></svg><span></span>\n      </button>\n      <button id=\"language\"></button>\n    </div>\n  </header>\n  <div class=\"home\">\n    <div class=\"scene\">\n      <canvas id=\"town\" width=\"1000\" height=\"1000\" aria-hidden=\"true\"></canvas>\n      <div id=\"board\" role=\"group\" aria-describedby=\"explain\"></div>\n    </div>\n    <section class=\"panel\">\n      <h1 id=\"title\"></h1>\n      <div id=\"lines\">\n        <p id=\"lead\" aria-live=\"polite\"></p>\n        <p id=\"hint\"></p>\n      </div>\n      <div id=\"legend\">\n        <button class=\"voice gold\" id=\"leadA\">\n          <span class=\"mark\"></span><span class=\"who\"></span\n          ><span class=\"dots\"></span>\n        </button>\n        <button class=\"voice jade\" id=\"leadB\">\n          <span class=\"mark\"></span><span class=\"who\"></span\n          ><span class=\"dots\"></span>\n        </button>\n      </div>\n      <div class=\"controls\">\n        <button id=\"play\">\n          <svg aria-hidden=\"true\"><use href=\"#listen\" /></svg><span></span>\n        </button>\n        <button id=\"send\" class=\"accent\">\n          <span></span><svg aria-hidden=\"true\"><use href=\"#arrow\" /></svg>\n        </button>\n      </div>\n      <div class=\"small\">\n        <button id=\"undo\">\n          <svg aria-hidden=\"true\"><use href=\"#return\" /></svg><span></span>\n        </button>\n        <button id=\"again\">\n          <svg aria-hidden=\"true\"><use href=\"#plus\" /></svg><span></span>\n        </button>\n        <button id=\"keep\">\n          <svg aria-hidden=\"true\"><use href=\"#save\" /></svg><span></span>\n        </button>\n        <button id=\"help\">\n          <svg aria-hidden=\"true\"><use href=\"#question\" /></svg><span></span>\n        </button>\n      </div>\n      <div id=\"call\" hidden><button id=\"pass\"></button></div>\n      <p id=\"sound\" role=\"status\"></p>\n    </section>\n  </div>\n  <footer><span id=\"foot\"></span><button id=\"quiet\"></button></footer>\n</main>\n<p id=\"explain\" class=\"sr\"></p>\n<div id=\"meter\" class=\"sr\" role=\"status\" aria-live=\"polite\"></div>\n\n<dialog id=\"letterbox\" aria-labelledby=\"boxName\">\n  <div class=\"inner\">\n    <button id=\"close\">\n      <svg aria-hidden=\"true\"><use href=\"#cross\" /></svg>\n    </button>\n    <p class=\"eyebrow\" id=\"corner\"></p>\n    <h2 id=\"boxName\"></h2>\n    <p id=\"description\"></p>\n    <form id=\"openForm\" hidden>\n      <label id=\"readLabel\" for=\"read\"></label>\n      <textarea\n        rows=\"4\"\n        id=\"read\"\n        inputmode=\"text\"\n        autocomplete=\"off\"\n        spellcheck=\"false\"\n        maxlength=\"768\"\n      ></textarea>\n      <button id=\"openSong\" type=\"submit\" class=\"accent\"></button>\n    </form>\n    <div id=\"parcel\" hidden>\n      <label id=\"codeLabel\" for=\"code\"></label>\n      <textarea id=\"code\" readonly spellcheck=\"false\" rows=\"1\"></textarea>\n      <button id=\"copy\" class=\"accent\"></button>\n      <button id=\"sendFile\"></button>\n      <button id=\"pass2\"></button>\n      <p id=\"smallprint\"></p>\n    </div>\n    <div id=\"choices\" hidden>\n      <button id=\"photo\"><span></span> <i>PNG</i></button>\n      <button id=\"audio\"><span></span> <i>WAV</i></button>\n      <button id=\"file\"><span></span> <i>HTML</i></button>\n      <button id=\"punch\"><span></span> <i>SVG</i></button>\n      <button id=\"keys\"><span></span> <i>MIDI</i></button>\n      <p id=\"adapt\"></p>\n    </div>\n    <div id=\"guide\" hidden>\n      <p></p>\n      <p></p>\n      <p></p>\n      <p></p>\n      <p></p>\n      <a hidden id=\"printLink\" target=\"_blank\" rel=\"noopener noreferrer\"></a>\n      <a hidden id=\"sourceLink\" target=\"_blank\" rel=\"noopener noreferrer\"></a>\n    </div>\n    <p id=\"status\" role=\"status\"></p>\n  </div>\n</dialog>\n\n<svg aria-hidden=\"true\" width=\"0\" height=\"0\" style=\"position: absolute\">\n  <defs>\n    <symbol id=\"letter\" viewBox=\"0 0 24 24\">\n      <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />\n      <path d=\"m3 6 9 7 9-7\" />\n    </symbol>\n    <symbol id=\"listen\" viewBox=\"0 0 24 24\">\n      <path\n        fill=\"currentColor\"\n        stroke-width=\"1\"\n        d=\"m5.9 4.7 13.5 7.1-13.5 7.7Z\"\n      />\n    </symbol>\n    <symbol id=\"pause\" viewBox=\"0 0 24 24\">\n      <rect\n        x=\"5.5\"\n        y=\"5.5\"\n        width=\"13\"\n        height=\"13\"\n        fill=\"currentColor\"\n        rx=\"1.5\"\n      />\n    </symbol>\n    <symbol id=\"arrow\" viewBox=\"0 0 24 24\">\n      <path d=\"M3 12h17m-7-7 7 7-7 7\" />\n    </symbol>\n    <symbol id=\"plus\" viewBox=\"0 0 24 24\"><path d=\"M4 12h16M12 4v16\" /></symbol>\n    <symbol id=\"return\" viewBox=\"0 0 24 24\">\n      <path d=\"M3 9h12a5 5 0 0 1 0 10H9M9 3l-6 6 6 6\" />\n    </symbol>\n    <symbol id=\"save\" viewBox=\"0 0 24 24\">\n      <path d=\"M12 3v11m-5-5 5 5 5-5M4 14v6h16v-6\" />\n    </symbol>\n    <symbol id=\"cross\" viewBox=\"0 0 24 24\">\n      <path d=\"m5 5 14 14M19 5 5 19\" />\n    </symbol>\n    <symbol id=\"question\" viewBox=\"0 0 24 24\">\n      <circle cx=\"12\" cy=\"12\" r=\"9.3\" />\n      <path d=\"M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3v.1\" />\n    </symbol>\n  </defs>\n</svg>";
+/** Five natural notes. A window number is a floor counted from the bottom. */
+const SCALE = [0, 2, 4, 7, 9];
+const LETTER = ["C", "D", "E", "G", "A"];
+const TICK = 0.54;
+const LEAD = 0.08;
+const RATE = 44100;
+const PART = 8;
+const BLANK = "00000000";
+const SAMPLE = ["12354032", "53203231"];
+const LETTER_ROWS = [0, 1, 2, 4, 5];
+
+function hasLine(line) {
+  return typeof line === "string" && /^[0-5]{8}$/.test(line) && line !== BLANK;
+}
+
+// Mod 97 catches every single digit substitution, including 0 (a rest).
+function check(digits) {
+  let n = 1;
+  for (const d of digits) n = (10 * n + Number(d)) % 97;
+  return String(n).padStart(2, "0");
+}
+function encode(a, b = BLANK) {
+  if (!hasLine(a) || (b !== BLANK && !hasLine(b)))
+    throw new TypeError("Invalid part");
+  const d = a + (b === BLANK ? "" : b);
+  return d.match(/.{4}/g).join("-") + "-" + check(d);
+}
+function unpack(code) {
+  if (typeof code !== "string" || code.length > 48) return null;
+  const packed = code.replace(/[\s-]/g, "");
+  if (!/^(?:[0-5]{8}){1,2}[0-9]{2}$/.test(packed)) return null;
+  const d = packed.slice(0, -2);
+  if (check(d) !== packed.slice(-2)) return null;
+  const a = d.slice(0, PART),
+    b = d.slice(PART);
+  if (!hasLine(a) || (b && !hasLine(b))) return null;
+  return [a, b || BLANK];
+}
+// Text travels separately from the link in some share targets.
+function letter(code, lang) {
+  const notes = unpack(code);
+  if (!notes || !["zh", "en"].includes(lang))
+    throw new TypeError("Invalid song");
+  const whole = hasLine(notes[1]);
+  const invitation =
+    lang === "zh"
+      ? whole
+        ? "听听看，最后两遍是我们一起弹的。"
+        : "我点了橘灯，蓝灯留给你。写完发回来听听？"
+      : whole
+        ? "Listen for us playing together at the end."
+        : "I lit the amber windows. Add blue and send it back?";
+  const help =
+    lang === "zh"
+      ? "没亮灯？把这段贴进「收一首」。谱号 "
+      : "No lights? Paste this into “Open a song”. Code ";
+  return invitation + "\n" + help + code;
+}
+
+// Extract just this app's melody. Never navigate to pasted content.
+function readMail(value) {
+  if (typeof value !== "string" || value.length > 768) return null;
+  const v = value.trim();
+  const hash = v.match(/^(?:https?:\/\/[^\s#]+)?#(zh|en)=([0-9-]+)$/);
+  const pair = unpack(hash ? hash[2] : v);
+  if (pair) return { a: pair[0], b: pair[1], lang: hash ? hash[1] : null };
+
+  // Accept the printed invitation with its URL intact, stripped of
+  // its fragment, or dropped. Never choose between conflicting scores.
+  const note = v.match(
+    /^(.*?)([0-5]{4}-[0-5]{4}(?:-[0-5]{4}-[0-5]{4})?-[0-9]{2})(?:\s*(https:\/\/[^\s#]+)(#[^\s]*)?)?$/s,
+  );
+  if (!note) return null;
+  const [, words, code, , tail] = note;
+  const notes = unpack(code);
+  if (!notes) return null;
+  // The first line is personal. Recognize the printed recovery line,
+  // ignore the greeting and reject other links or a second possible score.
+  const normalize = (s) => s.replace(/\s+/g, "");
+  const body = normalize(words + code);
+  if (
+    /[<>#]|:\/\/|(?:javascript|data):/i.test(words) ||
+    words.replace(/\D/g, "").length >= 10
+  )
+    return null;
+  for (const lang of ["zh", "en"]) {
+    const recovery = letter(code, lang).split("\n")[1];
+    if (!body.endsWith(normalize(recovery))) continue;
+    if (tail && tail !== "#" && tail !== "#" + lang + "=" + code) return null;
+    return { a: notes[0], b: notes[1], lang };
+  }
+  return null;
+}
+function put(line, i, n) {
+  if (
+    !/^[0-5]{8}$/.test(line) ||
+    !Number.isInteger(i) ||
+    i < 0 ||
+    i >= PART ||
+    !Number.isInteger(n) ||
+    n < 0 ||
+    n > 5
+  )
+    throw new RangeError("No such window");
+  return line.slice(0, i) + n + line.slice(i + 1);
+}
+// Fill skipped columns during a fast swipe. Staying in one column moves its note.
+function trace(line, x0, y0, x1, y1) {
+  if (x0 === x1) return put(line, x1, y1);
+  const step = Math.sign(x1 - x0);
+  for (let x = x0 + step; x !== x1 + step; x += step) {
+    const y = Math.round(y0 + ((y1 - y0) * (x - x0)) / (x1 - x0));
+    line = put(line, x, y);
+  }
+  return line;
+}
+function tone(hand, n) {
+  if (n === 0) return null;
+  if (![0, 1].includes(hand) || ![1, 2, 3, 4, 5].includes(n))
+    throw new RangeError("Pitch outside scale");
+  return 60 + 12 * hand + SCALE[n - 1];
+}
+// Every light in the voices refers to a note chosen on the board.
+// The instrumental backing is added separately. Do not invent notes to fill rests.
+function score(a, b = BLANK, mode = "song") {
+  if (!hasLine(a) || (b !== BLANK && !hasLine(b)))
+    throw new TypeError("Invalid music");
+  if (
+    !["song", "first", "together", "second"].includes(mode) ||
+    (b === BLANK && ["second", "together"].includes(mode))
+  )
+    throw new TypeError("Invalid arrangement");
+  const list =
+    mode === "first"
+      ? [1]
+      : mode === "second"
+        ? [2]
+        : mode === "together"
+          ? [3]
+          : b === BLANK
+            ? [1]
+            : [1, 2, 3, 3];
+  const steps = [];
+  const voices = [];
+  for (let k = 0; k < list.length; k++) {
+    for (let i = 0; i < PART; i++) {
+      const j = steps.length,
+        mask = list[k],
+        at = LEAD + j * TICK;
+      const step = { at, i, mask, round: k, note: [0, 0] };
+      for (const h of [0, 1]) {
+        const n = Number((h ? b : a)[i]);
+        if (n && mask & (1 << h)) {
+          voices.push({ hand: h, pitch: tone(h, n), floor: n, at, beat: j });
+          step.note[h] = n;
+        }
+      }
+      steps.push(step);
+    }
+  }
+  const length = LEAD + steps.length * TICK;
+  return {
+    steps,
+    voices,
+    length,
+    seconds: length + (steps.length === PART ? 1.48 : 2.52),
+  };
+}
+function atTime(sheet, time) {
+  if (!sheet || time < LEAD) return null;
+  const beat = (time - LEAD) / TICK;
+  const j = Math.floor(beat + 1e-9);
+  if (j >= sheet.steps.length) return null;
+  return { ...sheet.steps[j], index: j, progress: Math.max(0, beat - j) };
+}
+
+
+// Offline additive synthesis. Each tine has a short strike, a wooden attack and
+// several partials that decay separately. No clock callbacks drive the music.
+const sampleBank = new Map();
+function bell(kind, midi) {
+  const id = kind * 128 + midi;
+  if (sampleBank.has(id)) return sampleBank.get(id);
+  const f = 440 * Math.pow(2, (midi - 69) / 12);
+  const tick = (2 * Math.PI * f) / RATE;
+  const len = [2.7, 2.55, 2.95, 2.25][kind];
+  const tap = [0.003, 0.002, 0.032, 0.085][kind];
+  const modes = [
+    [
+      [1, 0.83, 2.7],
+      [2, 0.265, 4.4],
+      [2.995, 0.095, 7],
+      [4.015, 0.06, 10],
+      [5.994, 0.055, 18],
+      [7.19, 0.065, 24],
+    ],
+    [
+      [1, 0.8, 2.1],
+      [2.003, 0.185, 5],
+      [2.99, 0.081, 7],
+      [4.22, 0.04, 13],
+      [6.27, 0.03, 25],
+    ],
+    [
+      [1, 0.86, 2.3],
+      [2, 0.34, 4.4],
+      [3, 0.12, 6],
+      [3.992, 0.038, 9],
+    ],
+    [
+      [1, 0.82, 2.4],
+      [1.004, 0.34, 3.8],
+      [2.001, 0.1, 4.5],
+      [2.995, 0.024, 6],
+    ],
+  ][kind];
+  const n = Math.round(RATE * len);
+  const x = new Float32Array(n);
+  for (const [mult, level, loss] of modes) {
+    const decay = Math.exp(-loss / RATE),
+      w = tick * mult;
+    let a = level;
+    for (let j = 0; j < n; j++) {
+      x[j] += a * Math.sin(w * j);
+      a *= decay;
+    }
+  }
+  // A tiny deterministic strike. The same score always exports the same waveform.
+  let state = 4346 + midi,
+    prev = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / RATE;
+    if (kind < 2 && i < RATE * 0.08) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      prev = 0.68 * prev + 0.32 * (state / 2147483648 - 1);
+      x[i] += prev * 0.34 * Math.exp(-95 * t);
+    }
+    x[i] *= (1 - Math.exp(-t / tap)) * Math.min(1, (n - i) / (RATE * 0.2));
+  }
+  sampleBank.set(id, x);
+  return x;
+}
+function mix(channels, wave, when, gain, pan) {
+  const start = Math.round(when * RATE);
+  const n = Math.min(wave.length, channels[0].length - start);
+  const l = gain * Math.sqrt((1 - pan) * 0.5);
+  const r = gain * Math.sqrt((1 + pan) * 0.5);
+  for (let j = 0; j < n; j++) {
+    channels[0][start + j] += wave[j] * l;
+    channels[1][start + j] += wave[j] * r;
+  }
+}
+function touchTone(hand, pitch) {
+  const x = bell(hand, pitch);
+  const ch = new Float32Array(RATE);
+  for (let k = 0; k < ch.length; k++)
+    ch[k] = 0.31 * x[k] * Math.min(1, (RATE - k) / (RATE * 0.26));
+  return [ch];
+}
+// Root and two quiet supporting notes. Octaves leave the five melody lanes clear.
+const chords = [
+  [36, 43, 52],
+  [33, 40, 48],
+  [29, 41, 48],
+  [31, 38, 50],
+  [33, 45, 52],
+  [40, 47, 55],
+  [29, 41, 48],
+  [31, 43, 50],
+  [36, 43, 52],
+  [40, 47, 55],
+  [29, 36, 45],
+  [33, 40, 52],
+  [29, 41, 48],
+  [31, 38, 50],
+  [36, 43, 52],
+  [36, 48, 55],
+];
+function render(sheet, backing = true) {
+  const n = Math.round(sheet.seconds * RATE);
+  const ch = [new Float32Array(n), new Float32Array(n)];
+  if (backing) {
+    const start = (sheet.steps[0].mask - 1) * 4;
+    for (let j = 0; j < sheet.steps.length / 2; j++) {
+      const idx = (start + j) % chords.length;
+      const [root, fifth, tint] = chords[idx];
+      const at = LEAD + 2 * j * TICK;
+      const grow = idx < 4 ? 0.7 : idx < 8 ? 0.8 : idx < 12 ? 0.91 : 1;
+      const end = idx === 15;
+      mix(ch, bell(2, root), at + 0.01, 0.32 * grow, 0);
+      mix(ch, bell(3, fifth), at + 0.046, 0.098 * grow, 0.36);
+      mix(ch, bell(3, tint), at + 0.25 * TICK, 0.08 * grow, -0.31);
+      if (idx >= 8 && !end)
+        mix(ch, bell(0, fifth + 12), at + 1.5 * TICK, 0.066, 0.18);
+      if (idx >= 12 && !end)
+        mix(ch, bell(0, tint), at + 0.5 * TICK, 0.075, -0.26);
+    }
+  }
+  for (const v of sheet.voices) {
+    const level = (v.hand ? 0.324 : 0.39) * (v.beat % 4 === 0 ? 1.08 : 1);
+    mix(ch, bell(v.hand, v.pitch), v.at, level, v.hand ? 0.29 : -0.29);
+  }
+  // Reflections are stereo, but both parts remain audible on one phone speaker.
+  const early = Math.round(0.067 * RATE),
+    late = Math.round(TICK * 0.75 * RATE);
+  for (let i = early; i < n; i++) {
+    const [a, b] = ch;
+    a[i] += 0.1 * b[i - early] + (i >= late ? 0.128 * b[i - late] : 0);
+    b[i] += 0.1 * a[i - early] + (i >= late ? 0.128 * a[i - late] : 0);
+  }
+  for (const a of ch)
+    for (let j = 0; j < n; j++) {
+      a[j] =
+        0.926 * Math.tanh(a[j] * 1.42) * Math.min(1, (n - j) / (RATE * 0.44));
+    }
+  return ch;
+}
+function wav(ch) {
+  const size = ch[0].length * ch.length * 2;
+  const view = new DataView(new ArrayBuffer(44 + size));
+  let o = 0;
+  function label(s) {
+    for (const c of s) view.setUint8(o++, c.charCodeAt(0));
+  }
+  function u32(v) {
+    view.setUint32(o, v, true);
+    o += 4;
+  }
+  function u16(v) {
+    view.setUint16(o, v, true);
+    o += 2;
+  }
+  label("RIFF");
+  u32(36 + size);
+  label("WAVE");
+  label("fmt ");
+  u32(16);
+  u16(1);
+  u16(ch.length);
+  u32(RATE);
+  u32(RATE * 2 * ch.length);
+  u16(2 * ch.length);
+  u16(16);
+  label("data");
+  u32(size);
+  for (let i = 0; i < ch[0].length; i++)
+    for (const a of ch) {
+      view.setInt16(
+        o,
+        Math.round(32767 * Math.max(-1, Math.min(1, a[i]))),
+        true,
+      );
+      o += 2;
+    }
+  return new Uint8Array(view.buffer);
+}
+
+
+const BUILDING = { x: 84, y: 315, w: 832, h: 460 };
+const COLORS = ["#ffd689", "#89f4e4"];
+
+function seed(value = 196459) {
+  let a = value;
+  return () => {
+    a = (Math.imul(a, 1664525) + 1013904223) >>> 0;
+    return a / 4294967296;
+  };
+}
+
+function pen(c) {
+  const rect = (x, y, w, h, color) => {
+    c.fillStyle = color;
+    c.fillRect(x, y, w, h);
+  };
+  function grad(x1, y1, x2, y2, stops) {
+    const g = c.createLinearGradient(x1, y1, x2, y2);
+    for (const [p, k] of stops) g.addColorStop(p, k);
+    return g;
+  }
+  const down = (y, h, colors) =>
+    grad(
+      0,
+      y,
+      0,
+      y + h,
+      colors.map((k, j) => [j / (colors.length - 1), k]),
+    );
+  function poly(a, k) {
+    c.beginPath();
+    c.moveTo(a[0], a[1]);
+    for (let i = 2; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
+    c.closePath();
+    c.fillStyle = k;
+    c.fill();
+  }
+  function stroke(a, k, w = 1) {
+    c.beginPath();
+    c.moveTo(a[0], a[1]);
+    for (let i = 2; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
+    c.strokeStyle = k;
+    c.lineWidth = w;
+    c.stroke();
+  }
+  function oval(x, y, w, h, k) {
+    c.beginPath();
+    c.ellipse(x, y, w, h, 0, 0, 2 * Math.PI);
+    c.fillStyle = k;
+    c.fill();
+  }
+  function glow(x, y, r, color, power = 0.57) {
+    c.save();
+    c.globalCompositeOperation = "lighter";
+    const f = c.createRadialGradient(x, y, 0, x, y, r);
+    f.addColorStop(0, color);
+    f.addColorStop(1, color + "00");
+    c.globalAlpha *= power;
+    rect(x - r, y - r, r * 2, r * 2, f);
+    c.restore();
+  }
+  function cord(x, y, xx, yy, sag, color, width) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.quadraticCurveTo((x + xx) * 0.5, (y + yy) * 0.5 + sag, xx, yy);
+    c.stroke();
+  }
+  return { rect, grad, down, poly, stroke, oval, glow, cord };
+}
+
+function dawn(c) {
+  const { rect, grad, poly, stroke, oval, glow } = pen(c);
+  const rng = seed(77596743);
+  const h = 320;
+  rect(
+    0,
+    0,
+    1000,
+    h,
+    grad(0, 0, 0, h, [
+      [0, "#151947"],
+      [0.26, "#443a87"],
+      [0.48, "#9367a3"],
+      [0.65, "#f68e94"],
+      [0.77, "#ffba76"],
+      [0.92, "#ffd58a"],
+      [1, "#fea088"],
+    ]),
+  );
+  glow(665, 227, 330, "#ff5428", 0.34);
+  glow(815, 203, 275, "#ff5b12", 0.26);
+  const x = 680,
+    y = 174;
+  glow(x, y, 116, "#ff7b31", 0.32);
+  glow(x, y, 64, "#ffe797", 0.25);
+  oval(
+    x,
+    y,
+    42,
+    42,
+    grad(x, y - 43, x, y + 43, [
+      [0, "#fffce0"],
+      [0.58, "#ffe6ac"],
+      [1, "#ffbe7f"],
+    ]),
+  );
+  // A sky full of pinpricks, and two bright planets.
+  for (let j = 0; j < 190; j++) {
+    const px = rng() * 1000,
+      py = 135 * rng() * rng();
+    const r = rng();
+    const ink = j % 5 ? "#fffce3" : "#9dd8ff";
+    c.globalAlpha = (1 - py / 150) * (0.9 * r + 0.19);
+    oval(px, py, 0.32 + 1.35 * r * r, 0.32 + 1.35 * r * r, ink);
+    c.globalAlpha = 1;
+  }
+  for (const [xx, yy] of [
+    [179, 62],
+    [519, 44],
+    [896, 32],
+  ]) {
+    glow(xx, yy, 21, "#ffb593", 0.28);
+    stroke([xx - 4, yy, xx + 4, yy], "#fff9d9", 1.3);
+    stroke([xx, yy - 6, xx, yy + 6], "#fff9d9", 1);
+    oval(xx, yy, 1.9, 1.9, "#fffde5");
+  }
+  // Layered cloud banks, painted in ragged strips. The lit edge faces down.
+  function cloud(cx, cy, w, t, high, low) {
+    const m = [
+      [-0.45, 0.22],
+      [-0.33, 0.45],
+      [-0.15, 0.88],
+      [0.01, 0.69],
+      [0.19, 0.36],
+      [0.37, 0.18],
+    ];
+    const bottom = [
+      [cx - w * 0.56, cy],
+      [cx + w * 0.64, cy + t * 0.11],
+    ];
+    const outline = [];
+    let bump = 0;
+    for (let j = 0; j <= 128; j++) {
+      const a = j / 128 - 0.5;
+      const loft = Math.max(
+        ...m.map(([p, u]) => u * Math.exp(-Math.pow((a - p) * 10, 2))),
+      );
+      bump = 0.76 * bump + (rng() - 0.5) * 0.062;
+      outline.push(cx + w * a, cy + t * (bump - loft + Math.sin(a * 7) * 0.08));
+    }
+    poly(
+      [...bottom[1], ...bottom[0], ...outline],
+      grad(cx, cy - t, cx, cy + t * 0.04, [
+        [0, high],
+        [0.69, high],
+        [1, low],
+      ]),
+    );
+    for (let j = 0; j < 34; j++) {
+      const l = rng() * 0.19 * w;
+      const b = cx + (rng() - 0.5) * w * 1.14;
+      const dy = cy + (rng() - 0.6) * 0.32 * t;
+      poly(
+        [b, dy, b + l * 0.25, dy - rng() * 2, b + l * 0.9, dy, b + l, dy + 1],
+        j % 3 ? low : high,
+      );
+    }
+  }
+  cloud(55, 104, 442, 87, "#393475", "#e679a2");
+  cloud(152, 131, 412, 51, "#644c97", "#ffaa9e");
+  cloud(935, 117, 384, 75, "#503988", "#ff9c9b");
+  cloud(522, 121, 158, 17, "#b770a2", "#ffaba0");
+  cloud(374, 154, 404, 37, "#ad6a9c", "#ffb599");
+  cloud(979, 158, 404, 46, "#995b8f", "#ffc891");
+  cloud(630, 197, 332, 15, "#fbb188", "#ffda95");
+  for (let j = 0; j < 45; j++) {
+    const px = rng() * 1080 - 110,
+      py = 66 + rng() * 110;
+    const l = 6 + rng() ** 3 * 122;
+    poly(
+      [
+        px,
+        py,
+        px + l * 0.71,
+        py - rng() * 2,
+        px + l,
+        py,
+        px + l * 0.55,
+        py + 0.9,
+      ],
+      py < 100 ? "#f387b647" : "#ffcab993",
+    );
+  }
+  // Fading mountain ridges.
+  for (let j = 0; j < 3; j++) {
+    const pts = [-2, 310];
+    let rise = 0;
+    for (let a = -2; a <= 1002; a += 2) {
+      rise = 0.94 * rise + (rng() - 0.5) * 3;
+      pts.push(
+        a,
+        177 +
+          j * 21 +
+          52 * Math.exp(-((a - 656) ** 2) / 213 ** 2) +
+          17 * Math.sin(0.015 * a + j * 5) +
+          9 * Math.sin(0.028 * a + j) +
+          rise,
+      );
+    }
+    poly([...pts, 1005, 311], ["#b25e89b8", "#934e82db", "#684678"][j]);
+  }
+  // Illuminated distant viaduct.
+  stroke([465, 242, 876, 233], "#734874", 3);
+  for (let i = 472; i < 889; i += 21) {
+    rect(i, 242 - (i - 465) * 0.021, 3, 30, "#654576");
+    rect(i, 238 - (i - 465) * 0.021, 2, 2, "#ffdb90");
+  }
+  // Windows in the far city.
+  for (let j = 0; j < 3; j++) {
+    for (let xx = -65; xx < 1040; ) {
+      const width = 11 + rng() * 36;
+      const center = 1 - Math.exp(-((xx - 645) ** 2 / 70000));
+      const top =
+        253 + 40 * j - (0.16 + 0.81 * center) * (21 + 100 * rng() ** 2);
+      const side = width * (0.16 + 0.2 * rng());
+      const ink = ["#63416a", "#413663", "#282650"][j];
+      rect(xx, top, width, 562, ink);
+      rect(xx, top - 1, width, 1, "#ffa0909c");
+      rect(xx + width - side, top, side, 500, "#18174268");
+      if (rng() < 0.72) rect(xx + width * 0.25, top - 8, width * 0.31, 9, ink);
+      if (rng() < 0.2) {
+        rect(xx + width * 0.3, top - 24, 1.55, 20, ink);
+        oval(xx + width * 0.3, top - 23, 1.85, 1.85, "#ff8761");
+      }
+      for (let ix = xx + 3; ix < xx + width - 2; ix += 6) {
+        for (let iy = top + 6; iy < Math.min(top + 470, 825); iy += 8) {
+          if (rng() > 0.27) continue;
+          const u = rng();
+          rect(
+            ix,
+            iy,
+            2.2 + rng() * 1.7,
+            2.3,
+            u > 0.75 ? "#ffe79e" : u > 0.23 ? "#ff957981" : "#aea9ff80",
+          );
+        }
+      }
+      xx += width + rng() * 8;
+    }
+  }
+  // The two riverbanks.
+  for (let x = -34; x < 1000; x += 962) {
+    rect(x, 391, 88, 481, "#272146");
+    for (let k = 0; k < 23; k++) {
+      rect(x, 404 + k * 18, 84, 15, "#393261");
+      for (let i = 0; i < 6; i++) {
+        const p = rng();
+        rect(
+          x + i * 14 + 2,
+          406 + k * 18,
+          10,
+          10,
+          p < 0.6
+            ? "#171c42"
+            : p < 0.75
+              ? "#bd7068"
+              : p < 0.9
+                ? "#ffc982"
+                : "#6c87b2",
+        );
+      }
+    }
+  }
+}
+
+function roof(c) {
+  const { rect, down, stroke, poly, oval, glow, cord } = pen(c);
+  const rng = seed(3245);
+  const dark = "#1c1b3c";
+  function aerial(x, y, h) {
+    rect(x - 1, y, 2, h, dark);
+    stroke([x - 21, y + 21, x + 19, y + 5], dark, 1.8);
+    for (let j = -2; j <= 2; j++) {
+      const p = x + j * 8;
+      const k = y + 13 - j * 3;
+      stroke([p - 4, k - 4, p + 4, k + 4], dark, 2);
+    }
+  }
+  function rail(l, r, y, h) {
+    stroke([l, y - h, r, y - h], dark, 2.8);
+    stroke([l, y - h + 5, r, y - h + 5], dark, 1.36);
+    for (let i = l; i < r; i += 12) rect(i, y - h, 1.69, h, dark);
+    rect(r - 2, y - h, 2, h, dark);
+  }
+  // Top terrace, lift, pipes, water tank and railings.
+  rail(72, 476, 282, 23);
+  rail(659, 932, 283, 26);
+  aerial(334, 193, 85);
+  aerial(186, 179, 53);
+  aerial(887, 150, 124);
+  rect(124, 231, 116, 56, down(232, 50, ["#392a51", "#231e42"]));
+  rect(119, 227, 124, 7, dark);
+  rect(122, 226, 122, 1.8, "#ec8974");
+  rect(214, 228, 25, 53, "#191a38");
+  rect(150, 249, 38, 27, "#18193a");
+  for (let j = 0; j < 4; j++) rect(154, 251 + j * 6, 31, 1, "#453758");
+  rect(204, 245, 7, 36, "#554066");
+  rect(205, 245, 3, 36, dark);
+  rect(218, 254, 11, 14, "#ffc378");
+  glow(224, 261, 33, "#fd6c2a", 0.38);
+  for (let i = 0; i < 3; i++) {
+    const x = 281 + i * 44;
+    rect(x, 260, 35, 21, "#211d40");
+    oval(x + 11, 270, 7, 7, "#524261");
+    oval(x + 11, 270, 5.5, 5.5, "#191737");
+    rect(x + 26, 252, 4, 14, "#211d40");
+  }
+  const x = 799,
+    t = 170,
+    b = 247;
+  rect(x - 21, t - 1, 7, -12, dark);
+  poly([x - 48, t + 1, x, t - 16, x + 48, t + 1], dark);
+  stroke([x - 48, t + 1, x, t - 16], "#ff9879", 2.5);
+  rect(x - 1, t - 36, 2.5, 25, dark);
+  rect(x - 42, t, 84, b - t, down(t, b - t, ["#33254b", "#262042"]));
+  rect(x - 42, t, 3, b - t, "#da776e");
+  rect(x + 15, t, 25, b - t, "#211d3c");
+  for (let i = t + 7; i < b; i += 16) rect(x - 44, i, 88, 3, dark);
+  rect(x - 46, b, 92, 5, dark);
+  for (const xx of [x - 31, x + 24]) rect(xx, b, 6, 39, dark);
+  stroke([x - 26, b + 5, x + 26, 280], dark, 3);
+  stroke([x + 22, b + 5, x - 25, 280], dark, 3);
+  stroke(
+    [x + 32, 272, x + 32, t - 4, x + 41, t - 4, x + 41, 277],
+    "#665070",
+    2.6,
+  );
+  for (let i = t + 4; i < 275; i += 9) rect(x + 32, i, 9, 1.8, "#564362");
+  // Power lines.
+  for (const [x, y, h, s] of [
+    [66, 101, 205, 1],
+    [948, 136, 386, -1],
+  ]) {
+    poly([x - 3, y, x + 3, y, x + 6, y + h, x - 6, y + h], dark);
+    for (let j = 0; j < 3; j++) {
+      const a = y + 11 + j * 17;
+      rect(x - 33, a, 65, 4, dark);
+      for (let xx = x - 31; xx < x + 31; xx += 14) {
+        rect(xx, a - 6, 4, 7, dark);
+        rect(xx - 1, a - 4, 6, 1, dark);
+      }
+      stroke([x - 23, a, x, a + 18, x + 20, a], dark, 1.4);
+    }
+    rect(x - 7, y + 68, 14, 20, dark);
+    rect(x + 4 * s, y + 64, 1.8, 58, "#bc6b75");
+    cord(x, y + 12, x - 125 * s, y - 48, 31, dark, 2.5);
+    cord(x + 18 * s, y + 12, x - 210 * s, y - 48, 40, dark, 1.6);
+    cord(x - 18 * s, y + 48, x - 185 * s, y + 65, 18, dark, 2);
+  }
+  cord(43, 107, 927, 143, 113, "#241b40", 1.65);
+  cord(77, 109, 941, 151, 132, "#211b40", 2);
+  cord(90, 132, 329, 242, 68, dark, 2);
+  cord(44, 147, 344, 276, 72, dark, 1.45);
+  cord(799, 253, 943, 171, 68, dark, 2);
+  // A short line of washing and a little collection of rooftop plants.
+  rect(245, 229, 2.4, 55, dark);
+  rect(379, 232, 2, 51, dark);
+  cord(246, 229, 379, 232, 15, dark, 1.3);
+  for (let j = 0; j < 6; j++) {
+    const a = 257 + j * 18;
+    const b = 232 + (a - 257) * 0.04 + 5 * Math.sin((j / 5) * Math.PI);
+    const h = 13 + rng() * 10;
+    poly(
+      [a, b, a + 13, b + 0.4, a + 9, b + h - 2, a + 4, b + h + 1, a - 3, b + h],
+      ["#3c284a", "#573752", "#462747", "#6a3956"][j % 4],
+    );
+    rect(a + 2, b - 3, 1.6, 6, dark);
+  }
+  for (let i = 0; i < 140; i++) {
+    const a = 681 + rng() * 52;
+    const b = 282 - rng() ** 3 * 16;
+    stroke([699, 283, a, b], dark, 0.9);
+    oval(a, b, 2 + rng() * 3, 2 + rng() * 3, dark);
+  }
+}
+function cat(c, x, y, flip, size, ink, light) {
+  c.save();
+  c.translate(x, y);
+  c.scale(flip * size, size);
+  const { poly, oval, stroke } = pen(c);
+  c.strokeStyle = ink;
+  c.lineWidth = 6;
+  c.lineCap = "round";
+  c.beginPath();
+  c.moveTo(-6, -9);
+  c.bezierCurveTo(-32, -11, -35, -1, -56, -12);
+  c.bezierCurveTo(-60, -15, -61, -24, -56, -28);
+  c.stroke();
+  poly([-13, -20, -7, -50, 6, -52, 13, -28, 12, -2, -17, -2], ink);
+  oval(-4, -14, 16, 16, ink);
+  oval(3, -49, 14, 13, ink);
+  poly([-10, -51, -11, -70, -1, -59, 7, -59, 17, -70, 16, -50], ink);
+  stroke([-11, -62, -11, -70, -4, -62], light, 1.5);
+  stroke([10, -62, 17, -70, 16, -57], light, 1.5);
+  oval(10, -49, 2, 1.6, "#ffd694");
+  stroke([-9, -38, 12, -37], light, 2.2);
+  c.restore();
+}
+
+function wall(c) {
+  const { rect, grad, down, stroke, oval, poly, glow, cord } = pen(c);
+  const tile = seed(343059);
+  const left = 61,
+    right = 939;
+  rect(
+    left,
+    282,
+    878,
+    524,
+    grad(54, 288, 908, 799, [
+      [0, "#473963"],
+      [0.26, "#373464"],
+      [0.74, "#353360"],
+      [1, "#554266"],
+    ]),
+  );
+  rect(935, 294, 19, 510, "#171b39");
+  rect(951, 300, 3, 500, "#634963");
+  for (let y = 290; y < 800; y += 17) {
+    rect(62, y, 873, 1, "#2829526c");
+    for (let x = 62 + (y % 2) * 15; x < 930; x += 34) {
+      const h = tile();
+      rect(
+        x,
+        y + 1,
+        32,
+        15,
+        h < 0.27 ? "#4d487831" : h < 0.8 ? "#201c450f" : "#ac678013",
+      );
+      rect(x + 32, y, 1, 17, "#2020474b");
+    }
+  }
+  rect(left, 284, 875, 39, down(294, 29, ["#161837", "#211b4700"]));
+  for (const [y, h, k] of [
+    [280, 4, "#e78f7d"],
+    [283, 9, "#645075"],
+    [291, 8, "#201a3d"],
+    [298, 2, "#9b5873"],
+  ]) {
+    rect(49, y, 901, h, k);
+  }
+  for (const x of [66, 925]) {
+    rect(x - 3, 300, 14, 470, "#191b3f");
+    rect(x, 300, 7, 470, "#574472");
+    rect(x, 300, 2.3, 470, "#95708a");
+    for (let y = 309; y < 775; y += 69) rect(x - 2, y, 12, 4, "#201d42");
+  }
+  for (let row = 0; row < 5; row++) {
+    const y = BUILDING.y + 92 * row + 46;
+    rect(73, y + 41, 848, 5, "#202048");
+    rect(73, y + 39, 848, 2, "#5f5081");
+    for (let i = 0; i < PART; i++) {
+      const x = BUILDING.x + 104 * i + 52;
+      rect(x - 41, y - 39, 82, 76, "#242349");
+      rect(x - 39, y - 37, 78, 72, "#665681");
+      rect(x - 37, y - 35, 74, 69, "#141634");
+      rect(x - 37, y - 35, 74, 7, "#13172b");
+      rect(
+        x - 32,
+        y - 29,
+        64,
+        56,
+        grad(x - 40, y - 25, x + 9, y + 30, [
+          [0, "#514e77"],
+          [0.38, "#324272"],
+          [1, "#172142"],
+        ]),
+      );
+      poly(
+        [x + 7, y - 29, x + 27, y - 29, x - 10, y + 27, x - 30, y + 27],
+        "#7b9dd622",
+      );
+      poly(
+        [x + 31, y - 25, x + 31, y - 16, x + 2, y + 27, x - 4, y + 27],
+        "#838fd51d",
+      );
+      for (let j = 0; j < 13; j++) {
+        if (tile() < 0.37)
+          rect(
+            x + tile() * 60 - 30,
+            y + 11 + tile() * 14,
+            1.85,
+            2,
+            "#b296b35c",
+          );
+      }
+      rect(x - 32, y - 12, 64, 3, "#171b3b");
+      rect(x - 1.8, y - 29, 3.6, 56, "#141936");
+      rect(x - 45, y + 31, 90, 8, "#191e41");
+      rect(x - 45, y + 31, 90, 3, "#826283");
+      rect(x - 36, y + 28, 72, 3, "#3d376a");
+      if (tile() < 0.53) {
+        rect(x - 33, y - 30, 66, 4, "#181b3c");
+        for (let r = 0; r < 3; r++)
+          rect(x - 31, y - 28 + r * 3, 62, 1.2, "#201d3f");
+      }
+    }
+  }
+  rect(60, 780, 881, 36, down(780, 36, ["#181838", "#191733"]));
+  // Small street-side details are kept out of the playable panes.
+  for (const xx of [0, 976]) {
+    rect(xx - 2, 532, 42, 295, "#151831");
+    for (let u = 0; u < 9; u++) {
+      rect(xx, 539 + u * 29, 42, 19, "#312a55");
+      rect(xx + 4, 543 + u * 29, 11, 12, tile() < 0.65 ? "#f69f6c" : "#442f55");
+    }
+  }
+  cord(-13, 435, 67, 644, 60, "#14162c", 3);
+  cord(-14, 400, 70, 618, 61, "#141632", 2);
+  cord(945, 489, 1035, 571, 130, "#111432", 2);
+  for (const x of [36, 966]) {
+    const dir = x < 90 ? 1 : -1;
+    stroke(
+      [x, 814, x, 651, x + 12 * dir, 636, x + 32 * dir, 636],
+      "#131830",
+      5,
+    );
+    oval(x + 32 * dir, 641, 10, 4, "#ffd48e");
+    glow(x + 32 * dir, 642, 51, "#ff7121", 0.37);
+    glow(x + 32 * dir, 642, 15, "#ffc56a", 0.73);
+    for (let i = 0; i < 830; i++) {
+      const q = tile() * 125;
+      oval(
+        x - 48 * dir + tile() * 101 - 50,
+        795 - q,
+        1 + tile() * 6,
+        1 + tile() * 6,
+        q > 91 ? "#182044" : "#141835",
+      );
+    }
+  }
+}
+
+function canal(c) {
+  const { rect, poly, down, glow } = pen(c);
+  const rng = seed(7654);
+  rect(0, 789, 1000, 87, "#141937");
+  for (let i = 0; i < 365; i++) {
+    const x = rng() * 1000,
+      y = 801 + rng() * 40;
+    rect(
+      x,
+      y,
+      rng() * 6,
+      2 + rng() * 4,
+      rng() < 0.53 ? "#ec8877ab" : "#416b97",
+    );
+  }
+  rect(0, 852, 1000, 10, "#0f132d");
+  rect(
+    0,
+    862,
+    1000,
+    138,
+    down(862, 138, ["#392855", "#353168", "#212650", "#15193a"]),
+  );
+  for (let i = 0; i < 1500; i++) {
+    const x = 1000 * rng(),
+      y = 865 + 135 * rng(),
+      w = 2 + (y - 850) * rng() * 0.28;
+    const k = ["#0e143d60", "#9281d741", "#47a1c938", "#27225760"][i % 4];
+    poly(
+      [x, y, x + w * 0.33, y - 1, x + w * 1.1, y + 0.4, x + w * 0.09, y + 1.6],
+      k,
+    );
+  }
+  for (const x of [0, 60, 312, 627, 906, 959]) {
+    glow(x, 869, 88, "#ff7a58", 0.13);
+    for (let j = 0; j < 100; j++) {
+      const u = rng();
+      const y = 866 + u ** 2 * 130;
+      const len = 4 + rng() * 15;
+      rect(
+        x - len * 0.5 + (rng() - 0.5) * (y - 808) * 0.43,
+        y,
+        len,
+        1 + rng() * 2,
+        rng() < 0.59 ? "#ff9c7099" : "#ec77ae5d",
+      );
+    }
+  }
+}
+function lamp(c, x, y, i, row, who, level, split) {
+  const { rect, poly, oval, glow, down, stroke } = pen(c);
+  const gold = who === 0,
+    shine = COLORS[who];
+  const ink = gold ? "#723648" : "#23455f";
+  const halo = gold ? "#ff952d" : "#48f4c6";
+  const l = gold
+    ? ["#ffa036", "#ffe398", "#f99143"]
+    : ["#23bbc3", "#9dffe3", "#47c1d1"];
+  if (!split || !who) glow(x, y, 78 + level * 34, halo, 0.32 + level * 0.44);
+  else glow(x + 21, y, 57 + level * 34, halo, 0.28 + level * 0.32);
+  c.save();
+  c.translate(x, y);
+  c.beginPath();
+  c.rect(split ? (gold ? -32 : 0) : -32, -29, split ? 32 : 64, 56);
+  c.clip();
+  rect(-32, -29, 64, 56, down(-29, 56, l));
+  if (split) c.translate(gold ? -13 : 13, 0);
+  const item = (i + row * 5 + who) % 5;
+  const curt = gold ? "#cb584764" : "#11609b5d";
+  poly([-32, -29, -15, -29, -22, -3, -27, 1, -21, 27, -32, 27], curt);
+  poly([32, -29, 24, -29, 21, -18, 23, 4, 19, 27, 32, 27], curt);
+  if (item === 0 || item === 3) {
+    rect(-15, 19, 30, 3, ink);
+    rect(-12, 22, 2, 7, ink);
+    rect(8, 22, 2, 7, ink);
+    rect(5, 8, 2, 12, ink);
+    poly([-2, 9, 3, 0, 10, 0, 14, 9], ink);
+    oval(6, 11, 3, 1.6, "#ffffce");
+    glow(6, 12, 11, shine, 0.88);
+    rect(-13, 16, 9, 2, ink);
+    rect(-11, 13, 9, 2, ink);
+  } else if (item === 1) {
+    rect(-13, 12, 26, 14, ink);
+    rect(-11, 14, 20, 11, l[2]);
+    for (let j = -10; j < 8; j += 4) rect(j, 15 + (j % 3), 3, 10, ink);
+    oval(2, 6.5, 4, 5, ink);
+  } else if (item === 2) {
+    rect(-17, 19, 34, 10, ink);
+    for (let j = -10; j < 13; j += 4) rect(j, 9 + ((j + 19) % 7), 3.4, 11, ink);
+    oval(1, 4, 5.5, 5.5, ink);
+    stroke([1, 8, 2, 18], ink, 2);
+  } else {
+    poly([-5, 18, 6, 18, 4, 27, -3, 27], ink);
+    for (const [a, b] of [
+      [2, 1],
+      [-7, 3],
+      [10, 8],
+      [-13, 9],
+    ]) {
+      stroke([0, 21, a, b], ink, 1.45);
+      oval(a, b, 3, 5.5, ink);
+    }
+  }
+  if (split) c.translate(gold ? 13 : -13, 0);
+  rect(-32, -13, 64, 2.5, ink);
+  rect(-2, -29, 4, 56, ink);
+  rect(-32, 23, 64, 5, ink + "80");
+  glow(0, -5, 43, shine, 0.19 + 0.37 * level);
+  c.restore();
+  rect(x + (split && who ? 0 : -34), y + 29, split ? 34 : 68, 2.25, shine);
+  if (level > 0.02)
+    glow(
+      x + (split ? (who ? 14 : -14) : 0),
+      y - 2,
+      48 + level * 42,
+      shine,
+      0.27 * level,
+    );
+}
+function express(c, x) {
+  const { rect, stroke, oval, poly, glow, down } = pen(c);
+  c.save();
+  c.translate(x, 790);
+  const dim = "#252044";
+  for (let j = 0; j < 3; j++) {
+    const b = -j * 213;
+    const left = b - 210;
+    poly(
+      [
+        left,
+        51,
+        left + 1,
+        21,
+        left + 7,
+        8,
+        b - 26,
+        8,
+        b - 8,
+        15,
+        b,
+        44,
+        b,
+        57,
+        left,
+        57,
+      ],
+      down(8, 48, ["#a07087", "#824661", "#6e3457"]),
+    );
+    rect(left + 5, 12, 183, 8, "#bbb3b1");
+    rect(left + 3, 18, 186, 21, "#2c2544");
+    for (let i = 0; i < 10; i++) {
+      const dx = left + 6 + i * 18.5;
+      const h = i % 5 === 0;
+      rect(dx, 20, h ? 10 : 15, 17, i === 3 || i === 8 ? "#ffaf6e" : "#ffdb89");
+      if (h) rect(dx + 12, 18, 5, 40, "#422346");
+      if ((i + j) % 3 !== 0) {
+        oval(dx + 7, 30, 2.8, 3, dim);
+        oval(dx + 7, 36, 4, 4, dim);
+      }
+      rect(dx, 35, 17, 3, "#b05b584d");
+    }
+    poly([b - 17, 18, b - 9, 18, b - 4, 36, b - 17, 36], dim);
+    rect(left, 42, 206, 2, "#ffb18a");
+    rect(left, 48, 210, 7, "#442347");
+    rect(left, 54, 210, 7, "#101531");
+    rect(left + 17, 4, 24, 6, dim);
+    rect(left + 127, 4, 31, 6, dim);
+    if (j === 1)
+      stroke([left + 96, 8, left + 81, -4, left + 101, -12], dim, 2.5);
+    if (j === 0) {
+      glow(b, 43, 30, "#fdac62", 0.62);
+      rect(b - 5, 42, 5, 4, "#fffce0");
+    }
+  }
+  c.restore();
+}
+function bridge(c) {
+  const { rect, stroke, poly, oval, glow } = pen(c);
+  const k = "#0c112b";
+  rect(0, 851, 1000, 13, k);
+  rect(0, 845, 1000, 2, "#161632");
+  for (let x = 2; x < 1000; x += 19) rect(x, 844, 2, 8, k);
+  for (let x = 75; x <= 914; x += 211) {
+    rect(x, 860, 37, 28, "#14132f");
+    poly([x - 21, 862, x, 879, x + 37, 879, x + 57, 862], k);
+  }
+  for (let x = 57; x < 1030; x += 216) {
+    rect(x, 790, 3, 70, k);
+    rect(x - 3, 790, 8, 13, k);
+    oval(x + 1, 790, 3, 4, "#ffca7b");
+    glow(x + 1, 790, 19, "#ffa055", 0.48);
+  }
+  rect(0, 778, 1000, 1.8, k);
+  stroke([0, 781, 179, 785, 379, 781, 580, 785, 778, 780, 1000, 786], k, 1.2);
+  rect(0, 862, 1000, 4, "#5d4971");
+}
+
+function backdrop(size) {
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const b = c.getContext("2d", { alpha: false, willReadFrequently: true });
+  b.scale(size / 1000, size / 1000);
+  dawn(b);
+  roof(b);
+  wall(b);
+  canal(b);
+  // Static paper grain. Kept out of the per-frame animation.
+  const bitmap = b.getImageData(0, 0, size, size),
+    grain = seed(828);
+  for (let i = 0; i < bitmap.data.length; i += 4) {
+    const n = (grain() + grain() - 1) * 13;
+    for (let j = i; j < i + 3; j++) bitmap.data[j] += n;
+  }
+  b.putImageData(bitmap, 0, 0);
+  return c;
+}
+
+function makeTown(canvas, size) {
+  canvas.width = canvas.height = size;
+  const c = canvas.getContext("2d", { alpha: false });
+  const town = backdrop(size),
+    w = BUILDING.w / PART,
+    h = BUILDING.h / 5;
+  const { rect, grad, stroke, oval, glow, cord } = pen(c);
+  const dots = seed(13579);
+  const motes = Array.from({ length: 56 }, () => [
+    dots() * 1000,
+    dots() * 980,
+    dots() + 0.3,
+  ]);
+  return function paint(a, b, options = {}) {
+    const {
+      time = 0,
+      step = null,
+      flash = null,
+      reply = false,
+      cursor = null,
+      hint = false,
+      still = false,
+    } = options;
+    c.setTransform(size / 1000, 0, 0, size / 1000, 0, 0);
+    c.drawImage(town, 0, 0, 1000, 1000);
+    const t = still ? 1.4 : time;
+    for (let i = 0; i < 3; i++) {
+      const x =
+        472 + i * 25 + Math.cos(i) * 12 + (((t * 11 + 115) % 1350) - 115);
+      const y = 117 + 9 * Math.cos(x * 0.03) + i * 12;
+      const flap = Math.sin(t * 4.1 + i) * 3.3;
+      cord(x, y, x - 6, y + flap - 2, -4, "#282041", 2);
+      cord(x, y, x + 7, y + flap - 2, -4, "#282041", 2);
+    }
+    cat(c, 529, 281, 1, 0.99, "#15162f", "#ffac67");
+    if (reply || b !== BLANK) cat(c, 575, 281, -1, 0.84, "#242346", "#8cd4cf");
+    for (let i = 0; i < PART; i++) {
+      const x = BUILDING.x + w * (i + 0.5);
+      const yFor = (n) => BUILDING.y + h * (5.5 - n);
+      const active = step && step.i === i;
+      const floors = [Number(a[i]), Number(b[i])];
+      const split = floors[0] === floors[1];
+      if (active) {
+        const q =
+          step.mask === 1 ? "#ffcb67" : step.mask === 2 ? "#80e1ef" : "#e8dfff";
+        rect(
+          x - w / 2,
+          313,
+          w,
+          465,
+          grad(0, 313, 0, 784, [
+            [0, q + "32"],
+            [0.5, q + "13"],
+            [1, q + "31"],
+          ]),
+        );
+        rect(x - w * 0.47, 305, w * 0.94, 5.5, q);
+      } else rect(x - w * 0.44, 306, 0.88 * w, 3.5, "#171735");
+      for (let hand = 0; hand < 2; hand++) {
+        const floor = floors[hand];
+        if (!floor) continue;
+        const y = yFor(floor);
+        const power =
+          active && step.note[hand]
+            ? 1 - step.progress * 0.75
+            : flash && flash.i === i && flash.hand === hand
+              ? flash.energy
+              : 0;
+        lamp(c, x, y, i, 5 - floor, hand, power, split);
+        const angle = hand ? 1 : -1;
+        const phase = hand + i * 5;
+        c.globalAlpha = 0.65;
+        for (let n = 0; n < 13; n++) {
+          const l = 5 + 11 * (1 + Math.sin(phase + n * 7));
+          rect(
+            x + angle * 14 + Math.sin(n * 16 + phase + t * 0.9) * 31 - l * 0.5,
+            872 + n * 8 + Math.cos(phase + 5 * n + t) * 2,
+            l,
+            2.2,
+            COLORS[hand] + (n % 2 ? "82" : "b4"),
+          );
+        }
+        c.globalAlpha = 1;
+        if (power > 0.2 && !still) {
+          const energy = (1 - power) * 1.25;
+          for (let n = 0; n < 6; n++) {
+            const xx = x + Math.cos(n * 64) * 36 * (1 + energy);
+            const yy = y - 18 - (33 + n * 9) * energy;
+            glow(xx, yy, 10, COLORS[hand], power * 0.45);
+            oval(xx, yy, 1 + 2 * power, 1 + 2 * power, COLORS[hand]);
+          }
+        }
+      }
+      if (hint && i === 2 && !step) {
+        const y = yFor(3);
+        const phase = (1 + Math.cos(t * 3.4)) * 0.5;
+        const col = reply ? COLORS[1] : COLORS[0];
+        glow(x, y, 60, col, phase * 0.31);
+        c.strokeStyle = col;
+        c.lineWidth = 3;
+        c.beginPath();
+        c.arc(x, y, 12 + phase * 8, 0, Math.PI * 2);
+        c.stroke();
+        oval(x, y, 5, 5, col);
+      }
+    }
+    if (cursor) {
+      const x = BUILDING.x + w * (cursor.i + 0.5),
+        y = BUILDING.y + h * (5.5 - cursor.n);
+      const col = reply ? COLORS[1] : COLORS[0];
+      c.strokeStyle = col;
+      c.lineWidth = 3;
+      c.strokeRect(x - 42, y - 38, 84, 76);
+    }
+    // A slow train along the quay, even before the first note.
+    express(c, (((t + 6.45) * 97) % 2350) - 158);
+    bridge(c);
+    for (const [u, v, s] of motes) {
+      const x = u + 5 * Math.sin(v + t * s),
+        y = v + 8 * Math.cos(u + t * s);
+      if (x > 83 && x < 918 && y > 278 && y < 784) continue;
+      const hot = Math.pow(0.5 + 0.5 * Math.sin(v + t * s * 1.6), 2);
+      if (hot < 0.05) continue;
+      c.globalAlpha = hot;
+      glow(x, y, 8, "#ffab55", 0.68);
+      oval(x, y, s * 2, s * 2, "#fff9be");
+      c.globalAlpha = 1;
+    }
+  };
+}
+
+
+// A score to read by eye. Physical hole placement depends on the mechanism.
+function paper(sheet, code, lang) {
+  const zh = lang === "zh",
+    count = sheet.steps.length;
+  const clr = ["#a3431e", "#036d72"];
+  const words = (z, e) => (zh ? z : e);
+  const parts = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="277mm" height="180mm" viewBox="0 0 1662 1080">',
+    "<title>" +
+      words(
+        "留半首给你 · 手摇八音盒抄谱",
+        "Half a Song for You · music box score",
+      ) +
+      "</title>",
+    '<rect width="1662" height="1080" rx="12" fill="#fffaf0"/>',
+    '<g font-family="system-ui, sans-serif" fill="#23213b">',
+  ];
+  const label = (
+    x,
+    y,
+    s,
+    text,
+    anchor = "start",
+    color = "#25253a",
+    weight = 450,
+  ) =>
+    parts.push(
+      '<text x="' +
+        x +
+        '" y="' +
+        y +
+        '" text-anchor="' +
+        anchor +
+        '" font-size="' +
+        s +
+        '" font-weight="' +
+        weight +
+        '" fill="' +
+        color +
+        '">' +
+        text +
+        "</text>",
+    );
+  const seg = (x, y, xx, yy, k, w = 1) =>
+    parts.push(
+      '<path d="M' +
+        x +
+        " " +
+        y +
+        "L" +
+        xx +
+        " " +
+        yy +
+        '" stroke="' +
+        k +
+        '" stroke-width="' +
+        w +
+        '"/>',
+    );
+  label(
+    76,
+    87,
+    46,
+    words("留半首给你", "Half a Song for You"),
+    "start",
+    "#25253a",
+    680,
+  );
+  label(1584, 83, 28, code, "end", "#514f67", 540);
+  label(
+    75,
+    144,
+    25,
+    words(
+      "15 音 · 照着抄到自己的纸带上  /  左起，每列一拍",
+      "15 notes · Copy onto your own strip. Read left to right, one beat per column.",
+    ),
+  );
+  const dx = 44,
+    dy = 31,
+    y0 = 264,
+    x0 = (1662 - count * dx) / 2;
+  for (let j = 0; j < count; j += PART) {
+    const x = x0 + j * dx;
+    const idx = sheet.steps[j].mask - 1;
+    const s = zh ? ["上半首", "下半首", "合奏"] : ["Opening", "Reply", "Both"];
+    label(
+      x + 4 * dx,
+      211,
+      24,
+      s[idx] + (j === 24 ? words(" · 再一遍", " · again") : ""),
+      "middle",
+      clr[idx] || "#323044",
+      630,
+    );
+    parts.push(
+      '<rect x="' +
+        x +
+        '" y="' +
+        (y0 - 15) +
+        '" width="' +
+        PART * dx +
+        '" height="' +
+        15 * dy +
+        '" fill="' +
+        ["#ffeddd", "#e1f3ee", "#f0ebf8", "#f4f0f7"][j / PART] +
+        '"/>',
+    );
+  }
+  for (let k = 0; k < 15; k++) {
+    const y = y0 + (14 - k) * dy;
+    const letter = "CDEFGAB"[k % 7] + (4 + Math.floor(k / 7));
+    label(x0 - 18, y + 7, 19, letter, "end", "#44425b", 620);
+    label(x0 + count * dx + 18, y + 7, 19, letter, "start", "#44425b", 620);
+    seg(x0, y, x0 + count * dx, y, "#bdb6b6", k % 7 === 0 ? 2.3 : 1.1);
+  }
+  for (let k = 0; k <= count; k++) {
+    const x = x0 + dx * k;
+    seg(
+      x,
+      y0 - 16,
+      x,
+      y0 + 14 * dy + 16,
+      k % 8 === 0 ? "#6a6175" : "#bbb4bc",
+      k % 8 === 0 ? 2 : 1,
+    );
+    if (k < count)
+      label(x + dx * 0.5, 750, 20, k + 1, "middle", "#4b434f", 560);
+  }
+  for (const { hand, floor, beat } of sheet.voices) {
+    const x = x0 + dx * (beat + 0.5),
+      y = y0 + dy * (14 - LETTER_ROWS[floor - 1] - 7 * hand);
+    if (hand)
+      parts.push(
+        '<rect x="' +
+          (x - 9) +
+          '" y="' +
+          (y - 9) +
+          '" width="18" height="18" fill="' +
+          clr[1] +
+          '" transform="rotate(45 ' +
+          x +
+          " " +
+          y +
+          ')"/>',
+      );
+    else
+      parts.push(
+        '<circle cx="' + x + '" cy="' + y + '" r="11" fill="' + clr[0] + '"/>',
+      );
+  }
+  label(77, 824, 24, words("●  上半首", "●  Opening"), "start", clr[0], 600);
+  label(328, 824, 24, words("◆  下半首", "◆  Reply"), "start", clr[1], 600);
+  label(
+    612,
+    824,
+    23,
+    words(
+      "两点同列一起响，空列等一拍。只有窗灯的旋律，省去伴奏。",
+      "Play dots in one column together. Empty columns rest. Melody only.",
+    ),
+  );
+  seg(77, 866, 1582, 866, "#bca8a4", 1.5);
+  label(
+    76,
+    927,
+    26,
+    words(
+      "先对照机芯，找到最低的 C，往上数到第三个 C。相邻两列的距离按机芯允许的最短同音间距留足。",
+      "Use a 15-note C major box. Match its low C first. Leave room for repeated notes to sound.",
+    ),
+  );
+  label(
+    76,
+    980,
+    24,
+    words(
+      "这张图只供读谱。请在机芯配套纸带上标记和打孔，按自己机芯的走纸方向和音位排列。",
+      "This is a chart. Transfer the notes to the strip for your mechanism, following its feed direction and pitch order.",
+    ),
+  );
+  parts.push("</g></svg>");
+  return parts.join("\n");
+}
+
+function vlq(n) {
+  const a = [n & 127];
+  while ((n >>= 7)) a.unshift((n & 127) | 128);
+  return a;
+}
+// Format 0 file with channels 1 and 2. One column is one quarter note.
+function midi(sheet) {
+  const quarter = Math.round(TICK * 1000000);
+  const events = [
+    [0, 0, 255, 81, 3, quarter >> 16, (quarter >> 8) & 255, quarter & 255],
+    [0, 0, 192, 10],
+    [0, 0, 193, 9],
+  ];
+  for (const { hand, pitch, beat } of sheet.voices) {
+    events.push(
+      [beat * 480, 2, 144 + hand, pitch, 86],
+      [beat * 480 + 395, 1, 128 + hand, pitch, 0],
+    );
+  }
+  events.push([sheet.steps.length * 480, 3, 255, 47, 0]);
+  events.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const track = [];
+  let prev = 0;
+  for (const [at, , ...data] of events) {
+    track.push(...vlq(at - prev), ...data);
+    prev = at;
+  }
+  return new Uint8Array([
+    77,
+    84,
+    104,
+    100,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    1,
+    1,
+    224,
+    77,
+    84,
+    114,
+    107,
+    0,
+    0,
+    track.length >> 8,
+    track.length & 255,
+    ...track,
+  ]);
+}
+
+
+
+
+
+function boot() {
+  const style = document.createElement("style");
+  style.textContent = STYLE;
+  document.head.append(style);
+  const doc = document.createElement("template");
+  doc.innerHTML = MARKUP;
+  document.body.prepend(doc.content);
+  const get = (id) => document.getElementById(id),
+    txt = (id, value) => {
+      get(id).textContent = value;
+    };
+  const fill = (id, value) => {
+    get(id).querySelector("span").textContent = value;
+  };
+  const shown = (id, value) => {
+    get(id).hidden = !value;
+  };
+  const bind = (name, fn) => {
+    get(name).addEventListener("click", fn);
+  };
+  const board = get("board"),
+    canvas = get("town"),
+    box = get("letterbox");
+  const connected =
+    location.protocol === "https:" &&
+    !location.username &&
+    !location.password &&
+    location.hostname.includes(".") &&
+    !/^(?:[0-9.]+|.*[.](?:local|test|localhost))$/.test(location.hostname);
+  const onlyLanguage = () =>
+    /^#(en|zh)$/.test(location.hash) ? location.hash.slice(1) : null;
+  const source = onlyLanguage() ? seedCode : location.hash || seedCode;
+  const found = readMail(source);
+  const from = ({ a, b }) => ({ a, b, role: hasLine(b) ? "listen" : "reply" });
+  const fresh = () => ({ a: BLANK, b: BLANK, role: "first" });
+  let state = found ? from(found) : fresh();
+  let lang =
+    found?.lang ??
+    onlyLanguage() ??
+    (connected && !seedCode
+      ? /^zh\b/i.test(navigator.language)
+        ? "zh"
+        : "en"
+      : firstLanguage);
+  let fixed = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const previews = new Set();
+  let clockCheck = 0;
+  let current = 0,
+    context = null,
+    song = null,
+    example = false;
+  let flash = null,
+    over = null,
+    gesture = null,
+    animation = 0,
+    previous = -100;
+  let lastStep = -1;
+  const buttons = [],
+    history = [];
+  const zh = () => lang === "zh";
+  const tr = (a, b) => (zh() ? a : b);
+  const scale = () => (state.role === "reply" ? 1 : 0);
+  const openScore = () => (example ? SAMPLE : [state.a, state.b]);
+  const saveSnapshot = () => {
+    history.push({ ...state });
+    if (history.length > 96) history.shift();
+  };
+  const plain = (text) => txt("sound", text);
+  const message = (text) => txt("status", text);
+  const code = () => encode(state.a, state.b);
+  const surface = makeTown(
+    canvas,
+    Math.max(
+      720,
+      Math.min(
+        1728,
+        Math.round(
+          canvas.clientWidth * Math.max(1.65, window.devicePixelRatio || 1),
+        ),
+      ),
+    ),
+  );
+  const notes = () =>
+    [...state[scale() ? "b" : "a"]].filter((n) => n !== "0").length;
+  const frag = () => "#" + lang + "=" + code();
+  const address = () =>
+    connected ? location.origin + location.pathname + frag() : code();
+  const shareLink = () =>
+    connected &&
+    typeof navigator.share === "function" &&
+    window.isSecureContext;
+  function paint(ts = performance.now(), force = false) {
+    if (document.hidden && !force) return;
+    const elapsed = song ? context.currentTime - song.start : 0;
+    const step = atTime(song?.sheet ?? null, elapsed);
+    const j = step?.index ?? -1;
+    if (
+      !force &&
+      ((fixed && j === lastStep) ||
+        (!fixed && ts - previous < (song ? 29 : 60)))
+    )
+      return;
+    previous = ts;
+    if (force || lastStep !== j) {
+      for (const [index, root] of ["leadA", "leadB"].entries()) {
+        const lanes = get(root).querySelectorAll(".dots span");
+        lanes.forEach((cell, i) =>
+          cell.classList.toggle(
+            "playing",
+            Boolean(step && step.i === i && step.mask & (1 << index)),
+          ),
+        );
+      }
+      if (song && step && (step.i === 0 || lastStep < 0 || force)) {
+        txt(
+          "meter",
+          [
+            tr("上半首", "Opening"),
+            tr("下半首", "Reply"),
+            tr("合奏", "Together"),
+          ][step.mask - 1],
+        );
+      }
+      lastStep = j;
+    }
+    if (flash) {
+      flash.energy = Math.max(0, 1 - (ts - flash.at) / 340);
+      if (flash.energy === 0 || fixed) flash = null;
+    }
+    surface(...openScore(), {
+      time: ts / 1000,
+      step,
+      flash,
+      reply: state.role === "reply",
+      hint: !example && state.role !== "listen" && notes() === 0,
+      cursor: over,
+      still: fixed,
+    });
+  }
+  function loop(ts) {
+    animation = 0;
+    paint(ts);
+    if ((!fixed || song) && !document.hidden)
+      animation = requestAnimationFrame(loop);
+  }
+  function refresh() {
+    paint(performance.now(), true);
+    if (!animation && !document.hidden && (!fixed || song))
+      animation = requestAnimationFrame(loop);
+  }
+  function applyLabels() {
+    const [a, b] = openScore();
+    const n = scale();
+    for (const el of buttons) {
+      const i = +el.dataset.i,
+        x = +el.dataset.n;
+      const low = Number(a[i]) === x,
+        high = Number(b[i]) === x;
+      const floor = LETTER[x - 1] + (4 + n);
+      const spot = tr(
+        "第" + (i + 1) + "拍，第" + x + "层",
+        "Beat " + (i + 1) + ", floor " + x,
+      );
+      const name =
+        low && high
+          ? tr("一起", "Both")
+          : low
+            ? tr("上", "Opening")
+            : high
+              ? tr("下", "Reply")
+              : tr("空", "Empty");
+      el.setAttribute(
+        "aria-label",
+        spot + ", " + (state.role === "listen" ? "" : floor + ", ") + name,
+      );
+      el.setAttribute(
+        "aria-pressed",
+        String(state.role === "listen" ? low || high : n ? high : low),
+      );
+      el.setAttribute(
+        "aria-disabled",
+        String(state.role === "listen" || example),
+      );
+    }
+    for (const [h, id] of ["leadA", "leadB"].entries()) {
+      const btn = get(id);
+      const line = h ? b : a;
+      const silent = !hasLine(line);
+      const ident = h ? tr("下半首", "Reply") : tr("上半首", "Opening");
+      btn.querySelector(".who").textContent = ident;
+      btn.disabled = silent || example;
+      btn.classList.toggle("empty", silent);
+      const tones = [...line].map((n) => LETTER[n - 1] || "·");
+      btn.setAttribute(
+        "aria-label",
+        (silent ? "" : tr("单独听", "Play ")) + ident + " " + tones.join(" "),
+      );
+      btn.querySelectorAll(".dots span").forEach((el, i) => {
+        el.textContent = tones[i];
+        el.classList.toggle("rest", tones[i] === "·");
+      });
+    }
+  }
+  function controls() {
+    const receiving = state.role === "reply",
+      end = state.role === "listen";
+    const a = hasLine(state.a),
+      b = hasLine(state.b);
+    document.body.classList.toggle("reply", receiving && !example);
+    if (example) {
+      txt(
+        "lead",
+        tr(
+          "合奏示范 · 两种颜色，两个人。",
+          "An example · two parts, two colours.",
+        ),
+      );
+      txt(
+        "hint",
+        tr(
+          "先听橘灯，再听蓝灯，最后一起响。",
+          "Gold goes first, then blue. They meet on the third pass.",
+        ),
+      );
+    } else if (end) {
+      txt("lead", tr("两盏灯都亮了。", "Both lights are on."));
+      txt(
+        "hint",
+        tr(
+          "点「听整首」，第三遍起，两个人一起响。",
+          "Hear the opening and the reply, then both voices together.",
+        ),
+      );
+    } else if (receiving) {
+      txt(
+        "lead",
+        b
+          ? tr("把这首歌送回去吧。", "Send the duet back.")
+          : tr("上半首给你，蓝灯等你来点。", "The blue windows are yours."),
+      );
+      txt(
+        "hint",
+        b
+          ? tr(
+              "两种颜色可以住在同一扇窗里。",
+              "Choose the same window to light up both halves.",
+            )
+          : tr(
+              "听完橘灯，划一条线。点到同一扇窗也可以。",
+              "Play the gold part, then draw yours. You can share a window.",
+            ),
+      );
+    } else {
+      txt(
+        "lead",
+        a
+          ? tr("下半首，想留给谁？", "Who gets the other half?")
+          : tr("在窗上划一笔，写一段旋律。", "Draw a tune across the windows."),
+      );
+      txt(
+        "hint",
+        a
+          ? tr(
+              "每列一拍。再点一次就熄灯，留个空拍。",
+              "One note per column. Tap a light again to leave a rest.",
+            )
+          : tr(
+              "窗越高，音越高。留半首给想念的人来接。",
+              "Higher windows play higher notes. Leave the reply for someone you miss.",
+            ),
+      );
+    }
+    get("play")
+      .querySelector("use")
+      .setAttribute("href", song ? "#pause" : "#listen");
+    fill(
+      "play",
+      song
+        ? example
+          ? tr("退出示范", "End demo")
+          : tr("停止", "Stop")
+        : !a
+          ? tr("听个示范", "Play demo")
+          : b
+            ? tr("听整首", "Full song")
+            : receiving
+              ? tr("听上半首", "Play first")
+              : tr("听一听", "Play"),
+    );
+    get("send").disabled = example || !a || (receiving && !b);
+    fill(
+      "send",
+      end
+        ? tr("转送整首", "Pass it on")
+        : b
+          ? tr("回赠整首", "Send back")
+          : receiving
+            ? tr("回赠整首", "Send back")
+            : tr("留给朋友", "Send half"),
+    );
+    get("keep").disabled = !a || example;
+    get("undo").disabled = !history.length || example;
+    get("again").disabled = !a && !example;
+    shown("call", a && !example);
+    txt(
+      "pass",
+      end
+        ? tr(
+            "把下半首当开头，另写一首 →",
+            "Start another song with the reply →",
+          )
+        : receiving
+          ? b
+            ? tr("只听两个人一起的八拍", "Play the eight beats together")
+            : tr("换我来开头", "Start my own song")
+          : tr("就在身边？交给对方接着写 →", "Side by side? Pass the screen →"),
+    );
+    txt(
+      "quiet",
+      fixed ? tr("让列车开动", "Motion on") : tr("暂停动画", "Pause motion"),
+    );
+    get("quiet").setAttribute("aria-pressed", String(fixed));
+    applyLabels();
+    refresh();
+  }
+  function language() {
+    document.documentElement.lang = zh() ? "zh-CN" : "en";
+    document.title = tr("留半首给你", "Half a Song for You");
+    txt("title", document.title);
+    fill("inbox", tr("收一首", "Open a song"));
+    txt("language", tr("EN", "中文"));
+    get("language").setAttribute(
+      "aria-label",
+      tr("Switch to English", "切换到中文"),
+    );
+    fill("help", tr("玩法", "Help"));
+    fill("again", tr("新写", "New"));
+    fill("undo", tr("撤销", "Undo"));
+    fill("keep", tr("保存", "Save"));
+    board.setAttribute(
+      "aria-label",
+      tr("五层楼，八拍", "Five floors, eight beats"),
+    );
+    get("close").setAttribute("aria-label", tr("关闭", "Close"));
+    txt(
+      "explain",
+      tr(
+        "方向键移动，空格点亮或熄灭当前窗。",
+        "Use arrow keys to move. Space toggles the light.",
+      ),
+    );
+    txt(
+      "foot",
+      tr(
+        "旋律留在这台设备，除非你把它送出去。",
+        "Your song stays here until you share it.",
+      ),
+    );
+    controls();
+  }
+
+  function stop() {
+    const was = example || song;
+    current++;
+    if (song) {
+      song.node.onended = null;
+      try {
+        song.node.stop();
+      } catch {}
+      song.node.disconnect();
+    }
+    song = null;
+    example = false;
+    txt("meter", "");
+    if (was) controls();
+  }
+  function audioError() {
+    stop();
+    for (const note of previews) {
+      note.onended = null;
+      try {
+        note.stop();
+      } catch {}
+      note.disconnect();
+    }
+    previews.clear();
+    clearTimeout(clockCheck);
+    clockCheck = 0;
+    const old = context;
+    context = null;
+    if (old) {
+      old.onstatechange = null;
+      if (old.state !== "closed") old.close?.()?.catch(() => {});
+    }
+    plain(
+      hasLine(state.a)
+        ? tr(
+            "声音停了。再点一次试试，也可以点「保存」里的「原声和伴奏」。",
+            "Sound stopped. Tap play again, or choose Save → Song with backing.",
+          )
+        : tr(
+            "示范没能播放。点窗可以直接写歌。",
+            "The demo couldn't play. Tap a window to start writing.",
+          ),
+    );
+  }
+  // A pending resume() has no rejection to catch. Check the audio clock,
+  // never the microphone. Discard queued notes until the next tap.
+  function watchClock() {
+    if (clockCheck || (!song && !previews.size)) return;
+    const active = context;
+    const at = active.currentTime;
+    clockCheck = setTimeout(() => {
+      clockCheck = 0;
+      if (context !== active || (!song && !previews.size)) return;
+      if (active.currentTime <= at) audioError();
+      else watchClock();
+    }, 1200);
+  }
+  function enable() {
+    if (!context) {
+      const Engine = window.AudioContext || window.webkitAudioContext;
+      const active = new Engine();
+      context = active;
+      active.onstatechange = () => {
+        if (context !== active || (!song && !previews.size)) return;
+        if (
+          active.state === "interrupted" ||
+          active.state === "closed" ||
+          (active.state === "suspended" && active.currentTime > 0)
+        )
+          audioError();
+      };
+    }
+    if (context.state !== "running") {
+      const key = current;
+      context.resume().catch(() => {
+        if (key === current) audioError();
+      });
+    }
+    return context;
+  }
+  function nodeFor(ch) {
+    const ctx = enable(),
+      buf = ctx.createBuffer(ch.length, ch[0].length, RATE);
+    ch.forEach((lane, i) => buf.getChannelData(i).set(lane));
+    const node = ctx.createBufferSource();
+    node.buffer = buf;
+    node.connect(ctx.destination);
+    return node;
+  }
+  function hear(hand, n, i) {
+    flash = { at: performance.now(), i, hand, energy: 1 };
+    try {
+      const node = nodeFor(touchTone(hand, tone(hand, n)));
+      previews.add(node);
+      node.onended = () => {
+        previews.delete(node);
+        node.disconnect();
+      };
+      node.start();
+      watchClock();
+    } catch {
+      audioError();
+    }
+  }
+  function play(mode = "song") {
+    if (song && song.mode === mode) {
+      stop();
+      return;
+    }
+    stop();
+    plain("");
+    try {
+      enable();
+      example = !hasLine(state.a);
+      const sheet = score(...openScore(), mode);
+      const node = nodeFor(render(sheet, mode === "song"));
+      const start = context.currentTime + 0.015;
+      const key = current;
+      song = { sheet, node, mode, start };
+      node.onended = () => {
+        if (key === current) stop();
+      };
+      node.start(start);
+      watchClock();
+      controls();
+    } catch {
+      audioError();
+    }
+  }
+  function change(next, remember = true) {
+    stop();
+    gesture = null;
+    if (remember) saveSnapshot();
+    state = { ...next };
+    over = null;
+    flash = null;
+    plain("");
+    controls();
+  }
+  function putLine(line, i, n, listen) {
+    state[scale() ? "b" : "a"] = line;
+    if (listen && n) hear(scale(), n, i);
+    controls();
+  }
+  function begin(i, n) {
+    if (state.role === "listen") return;
+    stop();
+    plain("");
+    saveSnapshot();
+    const line = scale() ? state.b : state.a;
+    const next = Number(line[i]) === n ? 0 : n;
+    putLine(put(line, i, next), i, next, true);
+    return { i, n, original: line, last: next };
+  }
+
+  function cell(e) {
+    const r = board.getBoundingClientRect();
+    const col = Math.floor((PART * (e.clientX - r.left)) / r.width);
+    const n = 5 - Math.floor((5 * (e.clientY - r.top)) / r.height);
+    if (col < 0 || col >= PART || n < 1 || n > 5) return null;
+    return { i: col, n };
+  }
+  function drag(e) {
+    if (!gesture || gesture.pointer !== e.pointerId) return;
+    const p = cell(e);
+    if (!p || (p.i === gesture.i && p.n === gesture.n)) return;
+    const line = scale() ? state.b : state.a;
+    // Starting a line on a lit window should keep it lit. A tap alone erases.
+    const fix = gesture.last === 0 ? gesture.original : line;
+    const next = trace(fix, gesture.i, gesture.n, p.i, p.n);
+    Object.assign(gesture, p, { last: p.n });
+    putLine(next, p.i, p.n, true);
+  }
+  function makeBoard() {
+    Object.assign(board.style, {
+      left: BUILDING.x / 10 + "%",
+      top: BUILDING.y / 10 + "%",
+      width: BUILDING.w / 10 + "%",
+      height: BUILDING.h / 10 + "%",
+    });
+    for (const id of ["leadA", "leadB"]) {
+      const slots = get(id).querySelector(".dots");
+      for (let j = 0; j < PART; j++)
+        slots.append(document.createElement("span"));
+    }
+    for (let n = 5; n >= 1; n--)
+      for (let i = 0; i < PART; i++) {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.dataset.i = i;
+        item.dataset.n = n;
+        item.tabIndex = i === 0 && n === 3 ? 0 : -1;
+        item.addEventListener("focus", () => {
+          for (const el of buttons) el.tabIndex = el === item ? 0 : -1;
+        });
+        item.addEventListener("click", (e) => {
+          if (e.detail === 0 && !gesture) begin(i, n);
+        });
+        item.addEventListener("keydown", (e) => {
+          const col0 = i,
+            row0 = 5 - n;
+          const dir = {
+            ArrowDown: [0, 1],
+            ArrowRight: [1, 0],
+            ArrowUp: [0, -1],
+            ArrowLeft: [-1, 0],
+          };
+          if (Object.hasOwn(dir, e.key)) {
+            e.preventDefault();
+            const [dc, dr] = dir[e.key];
+            buttons[
+              Math.min(4, Math.max(0, row0 + dr)) * PART +
+                Math.min(7, Math.max(0, col0 + dc))
+            ].focus();
+          }
+        });
+        board.append(item);
+        buttons.push(item);
+      }
+    board.addEventListener("pointerdown", (e) => {
+      if (gesture || !e.isPrimary || e.button !== 0 || state.role === "listen")
+        return;
+      const p = cell(e);
+      if (!p) return;
+      e.preventDefault();
+      board.setPointerCapture(e.pointerId);
+      gesture = { ...begin(p.i, p.n), pointer: e.pointerId };
+    });
+    board.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse" && state.role !== "listen") {
+        over = cell(e);
+        if (fixed) refresh();
+      }
+      drag(e);
+    });
+    board.addEventListener("pointerleave", () => {
+      over = null;
+      if (fixed) refresh();
+    });
+    board.addEventListener("pointerup", (e) => {
+      if (gesture?.pointer === e.pointerId) {
+        drag(e);
+        gesture = null;
+        if (board.hasPointerCapture(e.pointerId))
+          board.releasePointerCapture(e.pointerId);
+      }
+    });
+    board.addEventListener("pointercancel", (e) => {
+      if (gesture?.pointer === e.pointerId) gesture = null;
+    });
+    board.addEventListener("lostpointercapture", (e) => {
+      if (gesture?.pointer === e.pointerId) gesture = null;
+    });
+  }
+
+  function offline() {
+    // Serialize only our own initial script and the validated melody. Never
+    // serialize documentElement, pasted strings, current URL or form contents.
+    const piece = code();
+    const js =
+      "(" +
+      lightWindow.toString() +
+      ")(" +
+      JSON.stringify(piece) +
+      "," +
+      JSON.stringify(lang) +
+      ")";
+    return PREFIX + js + "</scr" + "ipt></body></html>\n";
+  }
+  function download(data, ext, type, piece = code()) {
+    const url = URL.createObjectURL(
+      data instanceof Blob ? data : new Blob([data], { type }),
+    );
+    const el = document.createElement("a");
+    el.href = url;
+    el.download = "duet-" + piece + "." + ext;
+    get("status").append(el);
+    el.click();
+    el.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    message(
+      tr("已请求保存 ", "Saving ") +
+        ext.toUpperCase() +
+        tr("。可在浏览器的下载里找。", ". Check your browser’s downloads."),
+    );
+  }
+  function centerFit(ctx, s, cx, y, font, cap) {
+    ctx.font = font;
+    ctx.textAlign = "center";
+    ctx.fillText(s, cx, y, cap);
+  }
+  function card() {
+    const pictureCode = code();
+    const stage = document.createElement("canvas");
+    stage.width = 1440;
+    stage.height = 1920;
+    const c = stage.getContext("2d");
+    const art = document.createElement("canvas");
+    const draw = makeTown(art, 1440);
+    draw(state.a, state.b, { time: 3 });
+    c.fillStyle = "#141530";
+    c.fillRect(0, 0, 1440, 1920);
+    c.drawImage(art, 0, 0);
+    const done = hasLine(state.b);
+    const title = done
+      ? tr("我们写的那首歌", "Our Little Duet")
+      : tr("留半首给你", "Half a Song for You");
+    c.fillStyle = "#fff1db";
+    centerFit(c, title, 720, 1599, '700 98px "Songti SC",Georgia,serif', 1260);
+    c.fillStyle = done ? COLORS[1] : COLORS[0];
+    centerFit(c, code(), 720, 1716, "600 62px monospace", 1320);
+    c.fillStyle = "#d1cee7";
+    centerFit(
+      c,
+      done
+        ? tr(
+            "在《留半首给你》里点「收一首」，输入上面的数字。",
+            "Enter this code in Half a Song for You → Open a song.",
+          )
+        : tr(
+            "点「收一首」，输入这串数字。蓝灯留给你。",
+            "Use “Open a song” and enter the code. The blue lights are yours.",
+          ),
+      720,
+      1821,
+      "46px system-ui, sans-serif",
+      1260,
+    );
+    stage.toBlob((blob) => {
+      if (blob) download(blob, "png", "image/png", pictureCode);
+      else
+        message(
+          tr(
+            "没能生成图片，请用浏览器截屏。",
+            "Image export failed. Try a screenshot.",
+          ),
+        );
+    });
+  }
+  function keepFile() {
+    download(offline(), "html", "text/html;charset=utf-8");
+  }
+  async function copy() {
+    const input = get("code");
+    input.focus();
+    input.select();
+    input.setSelectionRange(0, input.value.length);
+    try {
+      await navigator.clipboard.writeText(input.value);
+      message(
+        connected
+          ? tr("谱号和链接一起复制好了。", "Copied the message, code and link.")
+          : tr(
+              "谱号已复制。对方也需要这个网页。",
+              "Code copied. They’ll need this page too.",
+            ),
+      );
+    } catch {
+      message(
+        tr(
+          "已选中。长按或用键盘复制。",
+          "Selected. Hold or use your keyboard to copy.",
+        ),
+      );
+    }
+  }
+  async function sendFile() {
+    if (!connected) return keepFile();
+    if (!shareLink()) return copy();
+    const title = hasLine(state.b)
+      ? tr("我们写的那首歌", "Our Little Duet")
+      : document.title;
+    try {
+      await navigator.share({
+        text: letter(code(), lang),
+        url: address(),
+        title,
+      });
+    } catch (err) {
+      if (err?.name !== "AbortError")
+        message(
+          tr(
+            "没能打开分享菜单，请点复制。",
+            "Sharing unavailable. Use Copy instead.",
+          ),
+        );
+    }
+  }
+  function modal(kind) {
+    stop();
+    message("");
+    const b = hasLine(state.b);
+    for (const k of ["guide", "openForm", "parcel", "choices"])
+      shown(k, k === kind);
+    const intro = (tag, title, words) => {
+      txt("corner", tag);
+      txt("boxName", title);
+      txt("description", words);
+    };
+    if (kind === "guide") {
+      const origin = document.querySelector(
+        'meta[name="source-code"]',
+      )?.content;
+      if (
+        connected &&
+        origin &&
+        /^https:\/\/github\.com\/[a-z0-9-]+\/[a-z0-9-]+$/i.test(origin)
+      ) {
+        get("sourceLink").href = origin;
+        txt("sourceLink", tr("源码和反馈 ↗", "Source and feedback ↗"));
+        shown("sourceLink", true);
+        get("printLink").href = zh() ? "./duet-zh.html" : "./duet-en.html";
+        txt("printLink", tr("打印两张传歌卡 ↗", "Print two duet cards ↗"));
+        shown("printLink", true);
+      }
+      intro(
+        "TWILIGHT DUETS",
+        tr("怎样一起写歌？", "How to write together"),
+        tr("同一把琴，两个人轮着弹。", "One instrument. Two turns."),
+      );
+      const how = [
+        tr(
+          "1　从左往右划过橘灯。每列一拍，点同一列换音，点亮着的窗留个空拍。",
+          "1　Slide across the windows from left to right, one note per column. Tap a lit window to leave a rest.",
+        ),
+        tr(
+          "2　选「留给朋友」。也可以直接把手机递给对方。上半首会留着，对方只能改蓝灯。",
+          "2　Choose Send half or pass the device. The first part stays in place. The next player edits only blue lights.",
+        ),
+        tr(
+          "3　下半首高八度。点音名那行可以单独听。再听整首，把合奏送回去。",
+          "3　The reply is one octave up. Tap a row of note names to hear it on its own. Play the full song and send it back.",
+        ),
+        tr(
+          "方向键移动，空格开关。谱号和文件都可以转发，拿到的人能读谱。网页不收姓名，也不追踪播放。",
+          "Use arrow keys and Space. Anyone with the link, code or file can read the score. No names or play tracking.",
+        ),
+        tr(
+          "刷新前请保存。收到的谱只能在你这边变，改好后要由你发回。",
+          "Save your edits before reloading. Changes stay on your device until you share them back.",
+        ),
+      ];
+      get("guide")
+        .querySelectorAll("p")
+        .forEach((el, i) => (el.textContent = how[i]));
+    }
+    if (kind === "openForm") {
+      intro(
+        "INBOX",
+        tr("收一首", "Open a song"),
+        tr("贴上对方的整条消息也行。", "You can paste the whole message here."),
+      );
+      txt("readLabel", tr("邀请、谱号或链接", "Message, code or link"));
+      get("read").value = "";
+      get("read").placeholder = encode("12453402");
+      txt("openSong", tr("打开", "Open"));
+    }
+    if (kind === "parcel") {
+      const name = b
+        ? tr("把完整的一首送出去", "Send both parts")
+        : tr("给对方留八拍", "Leave eight beats");
+      const local = b
+        ? tr(
+            "保存下面的网页，发给对方。用浏览器打开就能听合奏。",
+            "Save the page below and send the file. Open it in a browser to hear both parts.",
+          )
+        : tr(
+            "保存下面的网页，发给对方。用浏览器打开，蓝灯就归对方了。",
+            "Save the page below and send the file. Open it in a browser to add the blue notes.",
+          );
+      const web = b
+        ? tr("链接里有两个人的旋律。", "The link plays both parts.")
+        : tr(
+            "对方打开链接，就能点蓝灯。",
+            "The link opens the blue part for your friend to play.",
+          );
+      intro(b ? "BOTH PARTS" : "YOUR TURN", name, connected ? web : local);
+      txt(
+        "codeLabel",
+        connected
+          ? tr("要发的消息", "What you’ll send")
+          : tr(
+              "对方也有这页？只发谱号就行。",
+              "Already have the page? Just send the code.",
+            ),
+      );
+      const field = get("code");
+      field.rows = connected ? 6 : 1;
+      field.value = connected
+        ? letter(code(), lang) + "\n" + address()
+        : address();
+      field.scrollTop = 0;
+      txt(
+        "copy",
+        connected
+          ? tr("复制整条消息", "Copy message")
+          : tr("复制谱号", "Copy code"),
+      );
+      shown("sendFile", !connected || shareLink());
+      txt(
+        "sendFile",
+        !connected
+          ? tr("保存接力网页", "Save song page")
+          : tr("打开分享菜单", "Share…"),
+      );
+      shown("pass2", !b);
+      txt("pass2", tr("在同一台设备上接着写", "Pass this device instead"));
+      txt(
+        "smallprint",
+        !connected
+          ? tr(
+              "聊天软件可能拦下网页附件。对方也可以在「收一首」里输入谱号。",
+              "Some chats block web attachments. On another copy of this page, enter the code under Open a song.",
+            )
+          : tr("拿到消息的人都能听。", "Anyone with this message can listen."),
+      );
+    }
+    if (kind === "choices") {
+      intro(
+        "KEEPSAKES",
+        b
+          ? tr("把合奏带回家", "Keep the duet")
+          : tr("存下这半首", "Save this part"),
+        tr(
+          "图片上有谱号，下次可以接着听。",
+          "The postcard includes a code to reopen this song.",
+        ),
+      );
+      fill("photo", tr("灯火明信片", "Postcard"));
+      fill("audio", tr("原声和伴奏", "Song with backing"));
+      fill("file", tr("可以送人的网页", "Playable file"));
+      fill("punch", tr("15 音八音盒抄谱", "15-note box chart"));
+      fill("keys", tr("分声部旋律", "Two melody channels"));
+      txt(
+        "adapt",
+        tr(
+          "抄谱和 MIDI 只含窗灯旋律。照谱转到机芯配套纸带上，同音间距按自己的机芯来。",
+          "The chart and MIDI contain just the window notes. Use your own music box strips and check spacing for repeated notes.",
+        ),
+      );
+    }
+    box.showModal();
+    if (kind === "parcel") {
+      const field = get("code");
+      field.style.height = "";
+      if (connected) {
+        field.style.height = "auto";
+        field.style.height = field.scrollHeight + 2 + "px";
+      }
+      field.scrollTop = 0;
+    }
+    box.scrollTop = 0;
+    if (kind === "openForm") get("read").focus();
+  }
+
+  function receive(mail) {
+    const item = readMail(mail);
+    if (!item) {
+      message(
+        tr(
+          "没对上。只贴一串谱号试试，记得带末尾两位。两份不同的话先问问对方。",
+          "Try one code, including the last two digits. If the codes differ, check with the sender.",
+        ),
+      );
+      return false;
+    }
+    get("read").value = "";
+    if (box.open) box.close();
+    change(from(item));
+    return true;
+  }
+  function pass() {
+    if (box.open) box.close();
+    if (state.role === "first" && hasLine(state.a))
+      change({ ...state, role: "reply" });
+    else if (state.role === "listen") change({ ...fresh(), a: state.b });
+    else if (hasLine(state.b)) play("together");
+    else change(fresh());
+  }
+  function undo() {
+    if (history.length) change(history.pop(), false);
+  }
+  get("read").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing && !e.shiftKey) {
+      e.preventDefault();
+      get("openForm").requestSubmit();
+    }
+  });
+  get("openForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    receive(get("read").value);
+  });
+  bind("language", () => {
+    lang = zh() ? "en" : "zh";
+    plain("");
+    language();
+  });
+  bind("help", () => modal("guide"));
+  bind("inbox", () => modal("openForm"));
+  bind("quiet", () => {
+    fixed = !fixed;
+    controls();
+  });
+  box.addEventListener("close", () => {
+    if (!box.open) get("read").value = "";
+  });
+  bind("close", () => box.close());
+  bind("play", () => {
+    if (song) stop();
+    else play();
+  });
+  bind("leadA", () => play("first"));
+  bind("leadB", () => play("second"));
+  bind("undo", undo);
+  bind("again", () => change(fresh()));
+  bind("keep", () => modal("choices"));
+  bind("send", () => modal("parcel"));
+  bind("pass", pass);
+  bind("pass2", pass);
+  bind("copy", copy);
+  bind("sendFile", sendFile);
+  bind("photo", card);
+  bind("file", keepFile);
+  bind("audio", () =>
+    download(wav(render(score(state.a, state.b))), "wav", "audio/wav"),
+  );
+  bind("punch", () =>
+    download(
+      paper(score(state.a, state.b), code(), lang),
+      "svg",
+      "image/svg+xml;charset=utf-8",
+    ),
+  );
+  bind("keys", () =>
+    download(midi(score(state.a, state.b)), "mid", "audio/midi"),
+  );
+  addEventListener("keydown", (e) => {
+    if (
+      !box.open &&
+      e.key.toLowerCase() === "z" &&
+      !e.shiftKey &&
+      (e.ctrlKey || e.metaKey)
+    ) {
+      e.preventDefault();
+      undo();
+    } else if (!box.open && e.key === "Escape" && song) stop();
+  });
+  addEventListener("hashchange", () => {
+    if (!location.hash) return;
+    if (onlyLanguage()) {
+      if (box.open) box.close();
+      lang = onlyLanguage();
+      language();
+      return;
+    }
+    const incoming = readMail(location.hash);
+    if (incoming?.lang) {
+      lang = incoming.lang;
+      language();
+    }
+    if (!receive(location.hash)) plain(get("status").textContent);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && (song || previews.size)) audioError();
+    if (!document.hidden) refresh();
+  });
+  makeBoard();
+  language();
+  if (!found && source)
+    plain(
+      tr(
+        "这串谱号没对上，请点「收一首」再试。",
+        "Invalid code. Try Open a song.",
+      ),
+    );
+}
+boot();
+})("","zh")</script></body></html>
